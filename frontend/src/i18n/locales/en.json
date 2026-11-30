@@ -110,7 +110,8 @@
     "submitting": "Signing in…",
     "demoFill": "Fill with the demo account",
     "noAccount": "No account yet?",
-    "createAccount": "Create an account"
+    "createAccount": "Create an account",
+    "fillAdmin": "Fill with the admin account"
   },
   "admin": {
     "eyebrow": "Administration",

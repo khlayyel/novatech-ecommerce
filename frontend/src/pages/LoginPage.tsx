@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 
 const DEMO_CREDENTIALS = { email: 'demo@novatech.fr', password: 'Demo1234!' };
+const ADMIN_CREDENTIALS = { email: 'admin@novatech.fr', password: 'Admin1234!' };
 
 /** Connexion (bonus JWT) — redirige vers la page demandée après authentification. */
 const LoginPage = () => {
@@ -82,16 +83,29 @@ const LoginPage = () => {
           </button>
         </form>
 
-        <button
-          type="button"
-          className="auth-card__demo button button--ghost button--sm"
-          onClick={() => {
-            setEmail(DEMO_CREDENTIALS.email);
-            setPassword(DEMO_CREDENTIALS.password);
-          }}
-        >
-          {t('auth.demoFill')}
-        </button>
+        <div className="auth-card__demo-group">
+          <button
+            type="button"
+            className="auth-card__demo button button--ghost button--sm"
+            onClick={() => {
+              setEmail(DEMO_CREDENTIALS.email);
+              setPassword(DEMO_CREDENTIALS.password);
+            }}
+          >
+            {t('auth.demoFill')}
+          </button>
+
+          <button
+            type="button"
+            className="auth-card__demo button button--ghost button--sm"
+            onClick={() => {
+              setEmail(ADMIN_CREDENTIALS.email);
+              setPassword(ADMIN_CREDENTIALS.password);
+            }}
+          >
+            {t('auth.fillAdmin')}
+          </button>
+        </div>
 
         <p className="auth-card__switch">
           {t('auth.noAccount')} <Link to="/register">{t('auth.createAccount')}</Link>

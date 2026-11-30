@@ -110,7 +110,8 @@
     "submitting": "Connexion…",
     "demoFill": "Remplir avec le compte de démonstration",
     "noAccount": "Pas encore de compte ?",
-    "createAccount": "Créer un compte"
+    "createAccount": "Créer un compte",
+    "fillAdmin": "Remplir avec le compte administrateur"
   },
   "admin": {
     "eyebrow": "Administration",

@@ -110,7 +110,8 @@
     "submitting": "جارٍ تسجيل الدخول…",
     "demoFill": "ملء بيانات الحساب التجريبي",
     "noAccount": "ليس لديك حساب؟",
-    "createAccount": "إنشاء حساب"
+    "createAccount": "إنشاء حساب",
+    "fillAdmin": "ملء بيانات حساب المسؤول"
   },
   "admin": {
     "eyebrow": "الإدارة",
