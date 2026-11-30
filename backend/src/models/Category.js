@@ -40,6 +40,14 @@ const categorySchema = new mongoose.Schema(
       type: Map,
       of: String,
       default: {}
+    },
+    bannerUrls: {
+      type: [String],
+      default: [],
+      validate: {
+        validator: (value) => Array.isArray(value) && value.length <= 5,
+        message: '5 bannières maximum par famille'
+      }
     }
   },
   { timestamps: true }

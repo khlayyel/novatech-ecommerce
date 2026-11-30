@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
 import BrandStrip from '../components/BrandStrip';
+import CategoryBanner from '../components/CategoryBanner';
 import * as productsApi from '../api/products';
 import { getErrorMessage } from '../utils/request';
 import { useCart } from '../context/CartContext';
@@ -23,6 +24,7 @@ const HomePage = () => {
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('recent');
+  const [view, setView] = useState<'grid' | 'list'>('grid');
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
@@ -98,6 +100,11 @@ const HomePage = () => {
   const subcategories = useMemo(() => {
     const family = tree.find((item) => item.name === category);
     return family?.subcategories ?? [];
+  }, [tree, category]);
+
+  const banners = useMemo(() => {
+    const family = tree.find((item) => item.name === category);
+    return (family?.bannerUrls ?? []).filter(Boolean);
   }, [tree, category]);
 
   const resetFilters = () => {
@@ -267,7 +274,39 @@ const HomePage = () => {
           <div className="catalog__results">
             <div className="catalog__results-bar">
               <p className="muted small">{t('home.results', { count: total })}</p>
+
+              <div className="view-toggle" role="group" aria-label="Affichage des produits">
+                <button
+                  type="button"
+                  className={`view-toggle__btn${view === 'grid' ? ' is-active' : ''}`}
+                  aria-pressed={view === 'grid'}
+                  aria-label="Affichage en grille"
+                  title="Affichage en grille"
+                  onClick={() => setView('grid')}
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1.2" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.2" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.2" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.2" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className={`view-toggle__btn${view === 'list' ? ' is-active' : ''}`}
+                  aria-pressed={view === 'list'}
+                  aria-label="Affichage en liste détaillée"
+                  title="Affichage en liste détaillée"
+                  onClick={() => setView('list')}
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </button>
+              </div>
             </div>
+
+            <CategoryBanner images={banners} />
 
         <ProductList
           products={products}
@@ -276,6 +315,7 @@ const HomePage = () => {
           addingId={addingId}
           onAdd={handleAdd}
           onRetry={() => setSearch((current) => current)}
+          view={view}
         />
 
         {page < pages && (

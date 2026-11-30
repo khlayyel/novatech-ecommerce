@@ -6,5 +6,15 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          stripe: ['@stripe/react-stripe-js', '@stripe/stripe-js']
+        }
+      }
+    }
   }
 });

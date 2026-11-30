@@ -105,6 +105,7 @@ export interface CategoryInfo {
   subcategories: string[];
   imageUrl?: string;
   subcategoryImages?: Record<string, string>;
+  bannerUrls?: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -116,6 +117,7 @@ export interface CategoryInput {
   subcategories?: string[];
   imageUrl?: string;
   subcategoryImages?: Record<string, string>;
+  bannerUrls?: string[];
 }
 
 export interface CategoryGroup {

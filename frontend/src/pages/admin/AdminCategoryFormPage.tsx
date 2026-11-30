@@ -46,6 +46,7 @@ const AdminCategoryFormPage = () => {
   const [groups, setGroups] = useState<CategoryGroup[]>([]);
   const [groupImage, setGroupImage] = useState('');
   const [familyImage, setFamilyImage] = useState('');
+  const [banners, setBanners] = useState<string[]>([]);
   const [subcategoryImages, setSubcategoryImages] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(isEdit);
   const [error, setError] = useState<string | null>(null);
@@ -79,6 +80,7 @@ const AdminCategoryFormPage = () => {
             subcategories: category.subcategories.join(', ')
           });
           setFamilyImage(category.imageUrl || '');
+          setBanners(category.bannerUrls || []);
           setSubcategoryImages(category.subcategoryImages || {});
           setGroupImage(groupList.find((group) => group.name === category.group)?.imageUrl || '');
         }
@@ -125,7 +127,8 @@ const AdminCategoryFormPage = () => {
         description: form.description.trim(),
         subcategories,
         imageUrl: familyImage,
-        subcategoryImages: prunedImages
+        subcategoryImages: prunedImages,
+        bannerUrls: banners
       };
 
       if (isEdit && id) {
@@ -260,6 +263,16 @@ const AdminCategoryFormPage = () => {
                 max={1}
                 label="Image de la famille"
                 hint="Visuel affiché pour cette famille."
+              />
+            </div>
+
+            <div className="admin-form__wide">
+              <ImageDropzone
+                value={banners}
+                onChange={setBanners}
+                max={5}
+                label="Bannières de la catégorie"
+                hint="Affichées en haut du catalogue quand cette famille est sélectionnée. Glissez pour réordonner."
               />
             </div>
 

@@ -57,6 +57,17 @@ const pruneImageMap = (map, subcategories) => {
   );
 };
 
+const normalizeBannerUrls = (input) => {
+  if (input === undefined) return undefined;
+  if (!Array.isArray(input)) {
+    throw new ApiError(400, 'Bannières de catégorie invalides');
+  }
+  return input
+    .filter((value) => typeof value === 'string' && value.trim().length > 0)
+    .map((value) => value.trim())
+    .slice(0, 5);
+};
+
 /**
  * GET /api/categories — arbre des familles et sous-familles (public).
  */
@@ -95,7 +106,8 @@ export const createCategory = asyncHandler(async (req, res) => {
     description: normalizeName(req.body.description),
     subcategories,
     imageUrl: normalizeName(req.body.imageUrl),
-    subcategoryImages: pruneImageMap(images, subcategories)
+    subcategoryImages: pruneImageMap(images, subcategories),
+    bannerUrls: normalizeBannerUrls(req.body.bannerUrls) ?? []
   });
 
   await logAdminAction(req, 'category.create', category.name);
@@ -116,7 +128,8 @@ export const updateCategory = asyncHandler(async (req, res) => {
   const previousName = category.name;
   const previousImages = [
     category.imageUrl,
-    ...(category.subcategoryImages ? [...category.subcategoryImages.values()] : [])
+    ...(category.subcategoryImages ? [...category.subcategoryImages.values()] : []),
+    ...(category.bannerUrls || [])
   ].filter(Boolean);
   const name = req.body.name !== undefined ? normalizeName(req.body.name) : previousName;
   if (name.length < 2) {
@@ -144,11 +157,16 @@ export const updateCategory = asyncHandler(async (req, res) => {
       subcategories ?? category.subcategories
     );
   }
+  const banners = normalizeBannerUrls(req.body.bannerUrls);
+  if (banners !== undefined) {
+    category.bannerUrls = banners;
+  }
   await category.save();
 
   const nextImages = [
     category.imageUrl,
-    ...(category.subcategoryImages ? [...category.subcategoryImages.values()] : [])
+    ...(category.subcategoryImages ? [...category.subcategoryImages.values()] : []),
+    ...(category.bannerUrls || [])
   ].filter(Boolean);
   const removedImages = previousImages.filter((url) => !nextImages.includes(url));
   if (removedImages.length > 0) {
