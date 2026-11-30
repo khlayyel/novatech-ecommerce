@@ -30,6 +30,17 @@ export const getProducts = asyncHandler(async (req, res) => {
   if (req.query.subcategory) {
     filter.subcategory = String(req.query.subcategory);
   }
+  if (req.query.brand) {
+    filter.brand = String(req.query.brand);
+  }
+  if (req.query.minPrice || req.query.maxPrice) {
+    const price = {};
+    const min = Number(req.query.minPrice);
+    const max = Number(req.query.maxPrice);
+    if (Number.isFinite(min) && min >= 0) price.$gte = min;
+    if (Number.isFinite(max) && max >= 0) price.$lte = max;
+    if (Object.keys(price).length > 0) filter.price = price;
+  }
   // Filtre par catégorie de premier niveau : résolu en liste de familles.
   if (req.query.group) {
     const families = await Category.distinct('name', { group: String(req.query.group) });

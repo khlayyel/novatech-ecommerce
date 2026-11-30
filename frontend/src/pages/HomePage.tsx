@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
 import BrandStrip from '../components/BrandStrip';
 import CategoryBanner from '../components/CategoryBanner';
+import { listBrands } from '../api/shop';
 import * as productsApi from '../api/products';
 import { getErrorMessage } from '../utils/request';
 import { useCart } from '../context/CartContext';
@@ -21,6 +22,10 @@ const HomePage = () => {
   const [group, setGroup] = useState('');
   const [category, setCategory] = useState('');
   const [subcategory, setSubcategory] = useState('');
+  const [brand, setBrand] = useState('');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [brands, setBrands] = useState<string[]>([]);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('recent');
@@ -49,6 +54,10 @@ const HomePage = () => {
       .listCategoryTree()
       .then(setTree)
       .catch(() => undefined);
+
+    listBrands()
+      .then((list) => setBrands(list.map((item) => item.name)))
+      .catch(() => undefined);
   }, []);
 
   // Chargement de la première page à chaque changement de filtre.
@@ -63,6 +72,9 @@ const HomePage = () => {
           group: group || undefined,
           category: category || undefined,
           subcategory: subcategory || undefined,
+          brand: brand || undefined,
+          minPrice: minPrice ? Number(minPrice) : undefined,
+          maxPrice: maxPrice ? Number(maxPrice) : undefined,
           search: search || undefined,
           sort,
           page: 1,
@@ -85,7 +97,7 @@ const HomePage = () => {
     return () => {
       cancelled = true;
     };
-  }, [group, category, subcategory, search, sort]);
+  }, [group, category, subcategory, brand, minPrice, maxPrice, search, sort]);
 
   const groups = useMemo(
     () => [...new Set(tree.map((item) => item.group || '').filter(Boolean))].sort(),
@@ -111,6 +123,9 @@ const HomePage = () => {
     setGroup('');
     setCategory('');
     setSubcategory('');
+    setBrand('');
+    setMinPrice('');
+    setMaxPrice('');
     setSearchInput('');
     setSearch('');
     setSort('recent');
@@ -123,6 +138,9 @@ const HomePage = () => {
         group: group || undefined,
         category: category || undefined,
         subcategory: subcategory || undefined,
+        brand: brand || undefined,
+        minPrice: minPrice ? Number(minPrice) : undefined,
+        maxPrice: maxPrice ? Number(maxPrice) : undefined,
         search: search || undefined,
         sort,
         page: page + 1,
@@ -152,6 +170,36 @@ const HomePage = () => {
   return (
     <>
       <BrandStrip />
+
+      <nav className="category-nav" aria-label="Catégories de la boutique">
+        <div className="container category-nav__inner">
+          <button
+            type="button"
+            className={`category-nav__link${group === '' ? ' is-active' : ''}`}
+            onClick={() => {
+              setGroup('');
+              setCategory('');
+              setSubcategory('');
+            }}
+          >
+            Toutes
+          </button>
+          {groups.map((name) => (
+            <button
+              key={name}
+              type="button"
+              className={`category-nav__link${group === name ? ' is-active' : ''}`}
+              onClick={() => {
+                setGroup(name);
+                setCategory('');
+                setSubcategory('');
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       <section className="hero">
         <div className="container hero__inner">
@@ -183,6 +231,13 @@ const HomePage = () => {
             {t('home.catalogSubtitle', { count: total })}
           </p>
         </header>
+
+        <nav className="catalog__breadcrumb" aria-label="Fil d'Ariane">
+          <span>Accueil</span>
+          {group && <><span aria-hidden="true"> / </span><span>{group}</span></>}
+          {category && <><span aria-hidden="true"> / </span><span>{category}</span></>}
+          {subcategory && <><span aria-hidden="true"> / </span><strong>{subcategory}</strong></>}
+        </nav>
 
         <div className="catalog__layout">
           <aside className="catalog__aside card" aria-label={t('home.filters')}>
@@ -238,6 +293,44 @@ const HomePage = () => {
                 ))}
               </select>
             </label>
+            </div>
+
+            <label className="field">
+              <span>Marque</span>
+              <select
+                className="input input--select"
+                value={brand}
+                onChange={(event) => setBrand(event.target.value)}
+              >
+                <option value="">Toutes les marques</option>
+                {brands.map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </select>
+            </label>
+
+            <div className="field">
+              <span>Prix (€)</span>
+              <div className="price-range">
+                <input
+                  className="input"
+                  type="number"
+                  min="0"
+                  placeholder="Min"
+                  aria-label="Prix minimum"
+                  value={minPrice}
+                  onChange={(event) => setMinPrice(event.target.value)}
+                />
+                <input
+                  className="input"
+                  type="number"
+                  min="0"
+                  placeholder="Max"
+                  aria-label="Prix maximum"
+                  value={maxPrice}
+                  onChange={(event) => setMaxPrice(event.target.value)}
+                />
+              </div>
             </div>
 
             <label className="field">

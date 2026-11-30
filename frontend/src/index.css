@@ -4154,3 +4154,60 @@ textarea.input {
     aspect-ratio: 16 / 7;
   }
 }
+
+/* ── 30. Navigation catégories, fil d'Ariane, prix ─────────────── */
+
+.category-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.category-nav__inner {
+  display: flex;
+  gap: 0.25rem;
+  padding-block: 0.35rem;
+  overflow-x: auto;
+}
+
+.category-nav__link {
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-nav__link:hover {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.category-nav__link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.catalog__breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.catalog__breadcrumb strong {
+  color: var(--ink);
+}
+
+.price-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}

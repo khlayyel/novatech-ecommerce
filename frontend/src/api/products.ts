@@ -5,6 +5,9 @@ export interface ProductQuery {
   group?: string;
   category?: string;
   subcategory?: string;
+  brand?: string;
+  minPrice?: number;
+  maxPrice?: number;
   search?: string;
   sort?: string;
   page?: number;
