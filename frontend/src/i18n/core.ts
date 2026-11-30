@@ -44,6 +44,9 @@ export const translate = (locale: Locale, key: string, params?: TranslationParam
   return interpolate(value, params);
 };
 
+/** Accès brut aux ressources (utilisé par le traducteur d'interface hérité). */
+export const getResource = (locale: Locale): unknown => RESOURCES[locale] ?? RESOURCES[FALLBACK];
+
 export const readStoredLocale = (): Locale => {
   try {
     const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);

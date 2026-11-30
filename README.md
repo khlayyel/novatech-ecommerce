@@ -400,7 +400,7 @@ t('table.range', { from, to, total });            // interpolation
 - Repli automatique sur le français si une clé manque dans la langue courante.
 - **Ajouter une langue** : copier un fichier JSON, traduire les valeurs, puis l'enregistrer dans `LOCALES` et `RESOURCES` (`core.ts`).
 
-Périmètre actuel : navigation, pied de page, accueil/catalogue, fiches produit, connexion, coquille d'administration (menu, titres, sortie) et tableau standard (pagination, tri, détail). Les libellés métier propres aux écrans d'administration, au panier et au tunnel de paiement restent en français et s'extraient de la même façon, clé par clé.
+Périmètre actuel : l'interface statique complète (boutique, panier, tunnel de paiement, suivi, administration, tableaux, assistant) est traduite. Un traducteur d'interface (`AutoTranslate`, table `auto` des fichiers de ressources) applique la langue choisie aux libellés historiques encore écrits en français ; les messages dynamiques de notification restent à extraire au cas par cas.
 
 ---
 

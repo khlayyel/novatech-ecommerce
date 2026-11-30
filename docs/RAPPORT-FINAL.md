@@ -29,7 +29,7 @@ sont des approfondissements autorisés par le module 11 (« bonus et approfondis
 | 5 | Tests backend Jest + Supertest, dépendances mockées | ✅ | 8 suites, **108 tests**, MongoDB en mémoire |
 | 6 | Frontend React + TypeScript, Axios, routage | ✅ | `frontend/src/`, `api/request.ts`, React Router 7 |
 | 7 | Composants clés : catalogue, panier, Stripe Elements, confirmation | ✅ | `pages/`, `components/CheckoutForm.tsx` |
-| 8 | Tests frontend Jest + Testing Library | ✅ | 18 suites, **72 tests** |
+| 8 | Tests frontend Jest + Testing Library | ✅ | 19 suites, **75 tests** |
 | 9 | Automatisation, Docker, GitHub Actions | ✅ | `Dockerfile.*`, `docker-compose.yml`, `.github/workflows/ci.yml` + `deploy.yml` |
 | 10 | Déploiement effectif (Render + Vercel + Atlas + Stripe) | ✅ | https://novatech-ecommerce.vercel.app · https://novatech-api-7qa9.onrender.com |
 | 11 | Bonus : stock, suivi, JWT | ✅ | `order.service.js`, `OrderDetailPage.tsx`, `middleware/auth.js` |
@@ -66,7 +66,7 @@ sont des approfondissements autorisés par le module 11 (« bonus et approfondis
 | Contrôle | Commande | Résultat |
 |---|---|---|
 | Tests backend | `npm test --prefix backend` | **108 / 108** |
-| Tests frontend | `npm test --prefix frontend` | **72 / 72** |
+| Tests frontend | `npm test --prefix frontend` | **75 / 75** |
 | Lint backend | `npm run lint --prefix backend` | 0 erreur |
 | Lint frontend | `npm run lint --prefix frontend` | 0 erreur |
 | Typecheck + build | `npm run build` | ✅ (≈ 131 kB gzip) |
@@ -111,7 +111,7 @@ Comptes de démonstration : `demo@novatech.fr` / `Demo1234!` — `admin@novatech
 ## 7. Limites connues
 
 - Images Docker : les deux images sont désormais construites à chaque pipeline CI ; l'exécution via `docker compose` n'a pas encore été testée sur la machine locale (démon Docker non installé au moment de la livraison).
-- Internationalisation : navigation, accueil/catalogue, fiche produit, connexion, coquille d'administration, tableaux et assistant sont traduits FR/EN/AR ; le panier, le tunnel de paiement, le suivi de commande et les libellés métier des écrans d'administration restent en français et doivent être extraits dans les fichiers de ressources lors d'une passe dédiée (l'infrastructure et les trois fichiers de langue sont déjà en place).
+- Internationalisation : l'interface complète (boutique, panier, tunnel de paiement, suivi, administration, tableaux, assistant) est traduite FR/EN/AR via les fichiers de ressources, avec un traducteur d'interface pour les libellés historiques ; quelques messages dynamiques (notifications et confirmations générées à la volée) restent en français.
 - L'instance Render gratuite s'endort après 15 minutes : première requête ≈ 50 s.
 - Chaque push déclenche deux déploiements identiques (intégration Git + workflow) ; sans impact fonctionnel.
 - Base de démonstration : les tests de smoke laissent quelques commandes et comptes `smoke-…`.
