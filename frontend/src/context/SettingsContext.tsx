@@ -40,6 +40,12 @@ export const SettingsProvider = ({ children }: { children: ReactNode }) => {
     refresh();
   }, [refresh]);
 
+  useEffect(() => {
+    if (settings.appName) {
+      document.title = `${settings.appName} — Matériel informatique`;
+    }
+  }, [settings.appName]);
+
   const value = useMemo(() => ({ settings, refresh }), [settings, refresh]);
 
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
