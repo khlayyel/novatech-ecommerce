@@ -29,6 +29,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:-change-me-en-production}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
       FRONTEND_URL: http://localhost:8080,http://localhost:5173
     depends_on:
       mongo:

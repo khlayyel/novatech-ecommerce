@@ -323,12 +323,16 @@ Le script déroule **le parcours complet** attendu à la soutenance : santé →
 
 ```bash
 # Stack complète : MongoDB + API + Frontend (nginx)
-STRIPE_SECRET_KEY=sk_test_... \
-VITE_STRIPE_PUBLIC_KEY=pk_test_... \
-docker compose up --build
+docker compose --env-file backend/.env --env-file frontend/.env up --build -d
+
+# Données de démonstration (24 produits + comptes démo/admin)
+docker compose exec backend node src/seed.js
 
 # Résultat : web http://localhost:8080 · api http://localhost:5000
+# Arrêt : docker compose down (ou down -v pour repartir de zéro)
 ```
+
+Vérifié localement : 3 conteneurs, `/api/health` = `200`, seed appliqué, **smoke test 55/55**, et assistant IA opérationnel (clé Gemini transmise via le compose).
 
 - `Dockerfile.backend` : image Node 22 alpine, `npm ci --omit=dev`, utilisateur non-root, healthcheck.
 - `Dockerfile.frontend` : build multi-stage (Vite → nginx) avec routing SPA et cache des assets.

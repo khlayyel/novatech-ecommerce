@@ -110,7 +110,7 @@ Comptes de démonstration : `demo@novatech.fr` / `Demo1234!` — `admin@novatech
 
 ## 7. Limites connues
 
-- Images Docker : les deux images sont désormais construites à chaque pipeline CI ; l'exécution via `docker compose` n'a pas encore été testée sur la machine locale (démon Docker non installé au moment de la livraison).
+- Images Docker : construites à chaque pipeline CI et **exécutées localement** (Docker Desktop) — 3 conteneurs, santé `200`, seed, smoke **55/55** et assistant IA vérifié.
 - Internationalisation : l'interface complète (boutique, panier, tunnel de paiement, suivi, administration, tableaux, assistant) est traduite FR/EN/AR via les fichiers de ressources, avec un traducteur d'interface pour les libellés historiques ; quelques messages dynamiques (notifications et confirmations générées à la volée) restent en français.
 - L'instance Render gratuite s'endort après 15 minutes : première requête ≈ 50 s.
 - Chaque push déclenche deux déploiements identiques (intégration Git + workflow) ; sans impact fonctionnel.
