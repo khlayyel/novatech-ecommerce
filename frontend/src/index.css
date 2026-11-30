@@ -3933,3 +3933,71 @@ textarea.input {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+/* ── 28. Bandeau marques en haut + filtres collés à gauche ─────── */
+
+.brand-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-strip__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  overflow-x: auto;
+}
+
+.brand-strip__title {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-strip__list {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-strip__list a {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.7;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.brand-strip__list a:hover {
+  color: var(--accent-deep);
+  opacity: 1;
+}
+
+.brand-strip__list img {
+  max-width: 90px;
+  max-height: 26px;
+  object-fit: contain;
+}
+
+/* Le catalogue occupe toute la largeur : la colonne de filtres colle à gauche */
+.catalog.container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 1.5rem;
+}
+
+.catalog__layout {
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 1.25rem;
+}

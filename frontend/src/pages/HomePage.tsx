@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProductList from '../components/ProductList';
+import BrandStrip from '../components/BrandStrip';
 import * as productsApi from '../api/products';
 import { getErrorMessage } from '../utils/request';
 import { useCart } from '../context/CartContext';
@@ -143,6 +144,8 @@ const HomePage = () => {
 
   return (
     <>
+      <BrandStrip />
+
       <section className="hero">
         <div className="container hero__inner">
           <span className="hero__badge">{t('home.badge')}</span>

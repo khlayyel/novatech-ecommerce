@@ -1,10 +1,6 @@
-import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import { useI18n } from '../i18n';
 import { useSettings } from '../context/SettingsContext';
-import { listBrands } from '../api/shop';
-import { imageSrc } from '../utils/image';
-import type { Brand } from '../types';
 
 const SOCIALS: { key: string; label: string; path: string }[] = [
   { key: 'facebook', label: 'Facebook', path: 'M14 9h3V5h-3a4 4 0 0 0-4 4v3H7v4h3v8h4v-8h3l1-4h-4V9z' },
@@ -19,13 +15,6 @@ const SOCIALS: { key: string; label: string; path: string }[] = [
 const Footer = () => {
   const { t } = useI18n();
   const { settings } = useSettings();
-  const [brands, setBrands] = useState<Brand[]>([]);
-
-  useEffect(() => {
-    listBrands()
-      .then(setBrands)
-      .catch(() => undefined);
-  }, []);
 
   const socials = SOCIALS.filter((social) => Boolean(settings.social?.[social.key]));
 
@@ -89,27 +78,6 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-
-      {brands.length > 0 && (
-        <div className="container footer__brands" aria-label="Nos marques">
-          {brands.map((brand) => (
-            <a
-              key={brand._id}
-              href={brand.website || '#catalogue'}
-              target={brand.website ? '_blank' : undefined}
-              rel={brand.website ? 'noreferrer' : undefined}
-              className="footer__brand"
-              title={brand.name}
-            >
-              {brand.logoUrl ? (
-                <img src={imageSrc(brand.logoUrl)} alt={brand.name} />
-              ) : (
-                <span>{brand.name}</span>
-              )}
-            </a>
-          ))}
-        </div>
-      )}
 
       <div className="footer__bottom">
         <div className="container">
