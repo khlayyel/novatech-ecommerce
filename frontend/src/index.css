@@ -4220,3 +4220,31 @@ textarea.input {
   gap: 0.3rem;
   margin-top: 1.5rem;
 }
+
+.category-nav__sub {
+  display: flex;
+  gap: 0.3rem;
+  padding-bottom: 0.55rem;
+  overflow-x: auto;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.5rem;
+}
+
+.category-nav__sublink {
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-nav__sublink:hover,
+.category-nav__sublink.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 700;
+}

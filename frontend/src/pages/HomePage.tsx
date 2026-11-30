@@ -186,6 +186,24 @@ const HomePage = () => {
             </button>
           ))}
         </div>
+
+        {families.length > 0 && (
+          <div className="container category-nav__sub">
+            {families.map((family) => (
+              <button
+                key={family._id}
+                type="button"
+                className={`category-nav__sublink${category === family.name ? ' is-active' : ''}`}
+                onClick={() => {
+                  setCategory(family.name);
+                  setSubcategory('');
+                }}
+              >
+                {family.name}
+              </button>
+            ))}
+          </div>
+        )}
       </nav>
 
       <section className="hero">
