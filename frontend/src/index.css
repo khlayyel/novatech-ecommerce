@@ -4248,3 +4248,14 @@ textarea.input {
   color: var(--accent-deep);
   font-weight: 700;
 }
+
+/* ── 31. Tableau hiérarchique catégories → familles → sous-familles ── */
+
+.category-tree__group td {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
