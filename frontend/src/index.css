@@ -4211,3 +4211,12 @@ textarea.input {
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
 }
+
+.catalog__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 1.5rem;
+}

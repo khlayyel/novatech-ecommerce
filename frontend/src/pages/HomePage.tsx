@@ -34,7 +34,6 @@ const HomePage = () => {
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [addingId, setAddingId] = useState<string | null>(null);
 
@@ -60,7 +59,12 @@ const HomePage = () => {
       .catch(() => undefined);
   }, []);
 
-  // Chargement de la première page à chaque changement de filtre.
+  // Retour page 1 à chaque changement de filtre.
+  useEffect(() => {
+    setPage(1);
+  }, [group, category, subcategory, brand, minPrice, maxPrice, search, sort]);
+
+  // Chargement de la page courante.
   useEffect(() => {
     let cancelled = false;
 
@@ -77,14 +81,13 @@ const HomePage = () => {
           maxPrice: maxPrice ? Number(maxPrice) : undefined,
           search: search || undefined,
           sort,
-          page: 1,
+          page,
           limit: 12
         });
         if (!cancelled) {
           setProducts(data.products);
           setTotal(data.total);
           setPages(data.pages);
-          setPage(1);
         }
       } catch (err) {
         if (!cancelled) setError(getErrorMessage(err, 'Le catalogue est momentanément indisponible.'));
@@ -97,7 +100,7 @@ const HomePage = () => {
     return () => {
       cancelled = true;
     };
-  }, [group, category, subcategory, brand, minPrice, maxPrice, search, sort]);
+  }, [group, category, subcategory, brand, minPrice, maxPrice, search, sort, page]);
 
   const groups = useMemo(
     () => [...new Set(tree.map((item) => item.group || '').filter(Boolean))].sort(),
@@ -131,29 +134,13 @@ const HomePage = () => {
     setSort('recent');
   };
 
-  const loadMore = async () => {
-    setLoadingMore(true);
-    try {
-      const data = await productsApi.listProducts({
-        group: group || undefined,
-        category: category || undefined,
-        subcategory: subcategory || undefined,
-        brand: brand || undefined,
-        minPrice: minPrice ? Number(minPrice) : undefined,
-        maxPrice: maxPrice ? Number(maxPrice) : undefined,
-        search: search || undefined,
-        sort,
-        page: page + 1,
-        limit: 12
-      });
-      setProducts((current) => [...current, ...data.products]);
-      setPage((current) => current + 1);
-    } catch (err) {
-      showToast(getErrorMessage(err, 'Impossible de charger la suite du catalogue.'), 'error');
-    } finally {
-      setLoadingMore(false);
-    }
-  };
+  const pageNumbers = useMemo(() => {
+    const start = Math.max(1, Math.min(page - 2, pages - 4));
+    const end = Math.min(pages, start + 4);
+    const list: number[] = [];
+    for (let index = start; index <= end; index += 1) list.push(index);
+    return list;
+  }, [page, pages]);
 
   const handleAdd = async (product: Product) => {
     setAddingId(product._id);
@@ -366,7 +353,9 @@ const HomePage = () => {
 
           <div className="catalog__results">
             <div className="catalog__results-bar">
-              <p className="muted small">{t('home.results', { count: total })}</p>
+              <p className="muted small">
+                Affichage {products.length === 0 ? 0 : (page - 1) * 12 + 1}–{Math.min(page * 12, total)} de {total} article(s)
+              </p>
 
               <div className="view-toggle" role="group" aria-label="Affichage des produits">
                 <button
@@ -411,12 +400,56 @@ const HomePage = () => {
           view={view}
         />
 
-        {page < pages && (
-          <div className="catalog__more">
-            <button type="button" className="button button--outline" onClick={loadMore} disabled={loadingMore}>
-              {loadingMore ? t('home.loadingMore') : t('home.loadMore', { shown: products.length, total })}
+        {pages > 1 && (
+          <nav className="catalog__pagination" aria-label="Pagination">
+            <button
+              type="button"
+              className="pagination__btn"
+              onClick={() => setPage(Math.max(1, page - 1))}
+              disabled={page === 1}
+              aria-label="Page précédente"
+            >
+              ‹
             </button>
-          </div>
+
+            {pageNumbers[0] > 1 && (
+              <>
+                <button type="button" className="pagination__btn" onClick={() => setPage(1)}>1</button>
+                {pageNumbers[0] > 2 && <span className="pagination__ellipsis" aria-hidden="true">…</span>}
+              </>
+            )}
+
+            {pageNumbers.map((number) => (
+              <button
+                key={number}
+                type="button"
+                className={`pagination__btn${number === page ? ' pagination__btn--active' : ''}`}
+                onClick={() => setPage(number)}
+                aria-current={number === page ? 'page' : undefined}
+              >
+                {number}
+              </button>
+            ))}
+
+            {pageNumbers[pageNumbers.length - 1] < pages && (
+              <>
+                {pageNumbers[pageNumbers.length - 1] < pages - 1 && (
+                  <span className="pagination__ellipsis" aria-hidden="true">…</span>
+                )}
+                <button type="button" className="pagination__btn" onClick={() => setPage(pages)}>{pages}</button>
+              </>
+            )}
+
+            <button
+              type="button"
+              className="pagination__btn"
+              onClick={() => setPage(Math.min(pages, page + 1))}
+              disabled={page === pages}
+              aria-label="Page suivante"
+            >
+              ›
+            </button>
+          </nav>
         )}
           </div>
         </div>
