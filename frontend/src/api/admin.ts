@@ -6,12 +6,15 @@ import type {
   AdminStats,
   AdminUsersResponse,
   AuditLogsResponse,
+  Brand,
+  BrandInput,
   CategoryGroup,
   CategoryInfo,
   CategoryInput,
   OrderStatus,
   Product,
   ProductInput,
+  ShopSettings,
   UserRole
 } from '../types';
 
@@ -157,4 +160,24 @@ export const deleteMedia = async (url: string): Promise<void> => {
   } catch {
     // Suppression best-effort : le serveur protège les médias référencés.
   }
+};
+
+/** Met à jour les réglages de la boutique (admin). */
+export const updateShopSettings = async (input: Partial<ShopSettings>): Promise<ShopSettings> => {
+  const { data } = await api.put<ShopSettings>('/admin/settings', input);
+  return data;
+};
+
+export const createBrand = async (input: BrandInput): Promise<Brand> => {
+  const { data } = await api.post<Brand>('/admin/brands', input);
+  return data;
+};
+
+export const updateBrand = async (id: string, input: BrandInput): Promise<Brand> => {
+  const { data } = await api.put<Brand>(`/admin/brands/${id}`, input);
+  return data;
+};
+
+export const deleteBrand = async (id: string): Promise<void> => {
+  await api.delete(`/admin/brands/${id}`);
 };

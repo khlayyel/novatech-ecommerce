@@ -238,6 +238,12 @@ const ProductDetailPage = () => {
               <dt>Catégorie</dt>
               <dd>{product.category}</dd>
             </div>
+            {product.brand && (
+              <div>
+                <dt>Marque</dt>
+                <dd>{product.brand}</dd>
+              </div>
+            )}
             <div>
               <dt>Disponibilité</dt>
               <dd>{soldOut ? 'Épuisé' : 'Expédié sous 24 h'}</dd>

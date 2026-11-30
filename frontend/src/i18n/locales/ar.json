@@ -50,7 +50,8 @@
     "contact": "اتصل بنا",
     "email": "contact@novatech.fr",
     "hours": "الاثنين–الجمعة · 9–18",
-    "secure": "دفع آمن 100%"
+    "secure": "دفع آمن 100%",
+    "rights": "جميع الحقوق محفوظة."
   },
   "home": {
     "badge": "متجر عتاد معلوماتي",
@@ -76,7 +77,10 @@
     "sortPriceAsc": "السعر: من الأقل",
     "sortPriceDesc": "السعر: من الأعلى",
     "loadMore": "عرض المزيد ({shown}/{total})",
-    "loadingMore": "جارٍ التحميل…"
+    "loadingMore": "جارٍ التحميل…",
+    "filters": "تصفية المنتجات",
+    "reset": "إعادة تعيين",
+    "results": "{count} نتيجة"
   },
   "product": {
     "add": "أضف إلى السلة",
@@ -121,7 +125,9 @@
       "stock": "المخزون",
       "orders": "الطلبات",
       "users": "العملاء",
-      "security": "الأمان"
+      "security": "الأمان",
+      "brands": "العلامات التجارية",
+      "settings": "الإعدادات"
     },
     "pages": {
       "dashboard": "لوحة التحكم",
@@ -130,7 +136,9 @@
       "stock": "إدارة المخزون",
       "orders": "الطلبات",
       "users": "العملاء والأدوار",
-      "security": "الأمان والسجل"
+      "security": "الأمان والسجل",
+      "brands": "العلامات التجارية",
+      "settings": "الإعدادات"
     }
   },
   "assistant": {
@@ -299,6 +307,21 @@
     "Référence": "المرجع",
     "Disponibilité": "التوفر",
     "Épuisé": "نفد المخزون",
-    "Expédié sous 24 h": "يُشحن خلال 24 ساعة"
+    "Expédié sous 24 h": "يُشحن خلال 24 ساعة",
+    "Marques": "العلامات التجارية",
+    "Paramètres": "الإعدادات",
+    "Nom de l'application": "اسم التطبيق",
+    "Adresse": "العنوان",
+    "Téléphone": "الهاتف",
+    "Horaires": "ساعات العمل",
+    "Ouverture": "الافتتاح",
+    "Fermeture": "الإغلاق",
+    "Réseaux sociaux": "شبكات التواصل",
+    "Nos marques": "علاماتنا التجارية",
+    "Ajouter une marque": "إضافة علامة",
+    "Modifier la marque": "تعديل العلامة",
+    "Logo de la marque": "شعار العلامة",
+    "Site web": "الموقع الإلكتروني",
+    "Enregistrer les paramètres": "حفظ الإعدادات"
   }
 }

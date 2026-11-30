@@ -3796,3 +3796,133 @@ textarea.input {
     gap: 0.3rem;
   }
 }
+
+/* ── 26. Marques, réseaux sociaux et paramètres ───────────────── */
+
+.footer__socials {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__socials a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.footer__socials a:hover {
+  background: var(--accent-gradient);
+  color: #ffffff;
+}
+
+.footer__brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 0 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+}
+
+.footer__brand:hover {
+  opacity: 1;
+}
+
+.footer__brand img {
+  max-width: 110px;
+  max-height: 32px;
+  object-fit: contain;
+}
+
+.footer__brand span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.footer__contact li {
+  font-size: 0.82rem;
+}
+
+.footer__hours {
+  color: var(--muted);
+}
+
+.product-card__brand {
+  display: inline-block;
+  margin: -0.15rem 0 0.3rem;
+  color: var(--accent-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand-logo {
+  display: block;
+  max-width: 90px;
+  max-height: 34px;
+  object-fit: contain;
+}
+
+/* ── 27. Catalogue : filtres à gauche, produits à droite ───────── */
+
+.catalog__layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.catalog__aside {
+  position: sticky;
+  top: 92px;
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.1rem;
+}
+
+.catalog__aside-title {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.catalog__filters {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.catalog__results-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .catalog__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog__aside {
+    position: static;
+  }
+}

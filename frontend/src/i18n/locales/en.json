@@ -50,7 +50,8 @@
     "contact": "Contact",
     "email": "contact@novatech.fr",
     "hours": "Mon–Fri · 9am–6pm",
-    "secure": "100% secure payment"
+    "secure": "100% secure payment",
+    "rights": "All rights reserved."
   },
   "home": {
     "badge": "Computer hardware store",
@@ -76,7 +77,10 @@
     "sortPriceAsc": "Price: low to high",
     "sortPriceDesc": "Price: high to low",
     "loadMore": "Show more ({shown}/{total})",
-    "loadingMore": "Loading…"
+    "loadingMore": "Loading…",
+    "filters": "Filter products",
+    "reset": "Reset",
+    "results": "{count} result(s)"
   },
   "product": {
     "add": "Add to cart",
@@ -121,7 +125,9 @@
       "stock": "Stock",
       "orders": "Orders",
       "users": "Customers",
-      "security": "Security"
+      "security": "Security",
+      "brands": "Brands",
+      "settings": "Settings"
     },
     "pages": {
       "dashboard": "Dashboard",
@@ -130,7 +136,9 @@
       "stock": "Stock management",
       "orders": "Orders",
       "users": "Customers & roles",
-      "security": "Security & audit"
+      "security": "Security & audit",
+      "brands": "Brands",
+      "settings": "Settings"
     }
   },
   "assistant": {
@@ -299,6 +307,21 @@
     "Référence": "Reference",
     "Disponibilité": "Availability",
     "Épuisé": "Sold out",
-    "Expédié sous 24 h": "Ships within 24h"
+    "Expédié sous 24 h": "Ships within 24h",
+    "Marques": "Brands",
+    "Paramètres": "Settings",
+    "Nom de l'application": "Application name",
+    "Adresse": "Address",
+    "Téléphone": "Phone",
+    "Horaires": "Opening hours",
+    "Ouverture": "Opens",
+    "Fermeture": "Closes",
+    "Réseaux sociaux": "Social networks",
+    "Nos marques": "Our brands",
+    "Ajouter une marque": "Add a brand",
+    "Modifier la marque": "Edit brand",
+    "Logo de la marque": "Brand logo",
+    "Site web": "Website",
+    "Enregistrer les paramètres": "Save settings"
   }
 }

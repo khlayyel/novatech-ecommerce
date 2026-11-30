@@ -28,6 +28,8 @@ import {
 } from '../controllers/export.controller.js';
 import { uploadImage, deleteMedia } from '../controllers/media.controller.js';
 import { upsertCategoryGroup } from '../controllers/category-group.controller.js';
+import { updateSettings } from '../controllers/settings.controller.js';
+import { createBrand, updateBrand, deleteBrand } from '../controllers/brand.controller.js';
 
 const router = Router();
 
@@ -62,5 +64,9 @@ router.get('/export/users.csv', exportUsersCsv);
 router.post('/uploads', uploadImage);
 router.delete('/uploads', deleteMedia);
 router.put('/category-groups', upsertCategoryGroup);
+router.put('/settings', updateSettings);
+router.post('/brands', createBrand);
+router.put('/brands/:id', updateBrand);
+router.delete('/brands/:id', deleteBrand);
 
 export default router;

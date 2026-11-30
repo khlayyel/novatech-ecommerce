@@ -21,6 +21,8 @@ import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
 import AdminCategoryFormPage from './pages/admin/AdminCategoryFormPage';
 import AdminStockPage from './pages/admin/AdminStockPage';
 import AdminUsersPage from './pages/admin/AdminUsersPage';
+import AdminBrandsPage from './pages/admin/AdminBrandsPage';
+import AdminSettingsPage from './pages/admin/AdminSettingsPage';
 import AdminSecurityPage from './pages/admin/AdminSecurityPage';
 import AssistantWidget from './components/assistant/AssistantWidget';
 
@@ -72,6 +74,8 @@ const App = () => {
           <Route path="stock" element={<AdminStockPage />} />
           <Route path="orders" element={<AdminOrdersPage />} />
           <Route path="users" element={<AdminUsersPage />} />
+          <Route path="brands" element={<AdminBrandsPage />} />
+          <Route path="settings" element={<AdminSettingsPage />} />
           <Route path="security" element={<AdminSecurityPage />} />
         </Route>
         <Route path="/login" element={<LoginPage />} />

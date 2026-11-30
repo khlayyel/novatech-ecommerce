@@ -5,6 +5,7 @@ import Panel from '../../components/ui/Panel';
 import Spinner from '../../components/Spinner';
 import * as productsApi from '../../api/products';
 import { createProduct, listCategories, updateProduct } from '../../api/admin';
+import { listBrands } from '../../api/shop';
 import { useToast } from '../../context/ToastContext';
 import { getErrorMessage } from '../../utils/request';
 import { formatPrice } from '../../utils/format';
@@ -19,6 +20,7 @@ interface ProductForm {
   description: string;
   price: string;
   category: string;
+  brand: string;
   subcategory: string;
   stock: string;
 }
@@ -28,6 +30,7 @@ const EMPTY_FORM: ProductForm = {
   description: '',
   price: '',
   category: FALLBACK_CATEGORIES[0],
+  brand: '',
   subcategory: '',
   stock: ''
 };
@@ -44,6 +47,7 @@ const AdminProductFormPage = () => {
   const { showToast } = useToast();
 
   const [categories, setCategories] = useState<CategoryInfo[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
   const [form, setForm] = useState<ProductForm>(EMPTY_FORM);
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -60,6 +64,11 @@ const AdminProductFormPage = () => {
         const tree = await listCategories();
         if (cancelled) return;
         setCategories(tree);
+        listBrands()
+          .then((brandList) => {
+            if (!cancelled) setBrands(brandList.map((brand) => brand.name));
+          })
+          .catch(() => undefined);
 
         if (id) {
           const product = await productsApi.getProduct(id);
@@ -69,6 +78,7 @@ const AdminProductFormPage = () => {
             description: product.description,
             price: String(product.price),
             category: String(product.category),
+            brand: product.brand || '',
             subcategory: product.subcategory || '',
             stock: String(product.stock)
           });
@@ -129,6 +139,7 @@ const AdminProductFormPage = () => {
         description: form.description.trim(),
         price,
         category: form.category,
+        brand: form.brand,
         subcategory: form.subcategory,
         stock,
         imageUrls: images
@@ -214,6 +225,23 @@ const AdminProductFormPage = () => {
                   <option key={name} value={name}>{name}</option>
                 ))}
               </select>
+            </label>
+
+            <label className="field">
+              <span>Marque</span>
+              <input
+                className="input"
+                list="brand-options"
+                value={form.brand}
+                onChange={(event) => setForm({ ...form, brand: event.target.value })}
+                placeholder="BMAX, HP, Dell…"
+                maxLength={80}
+              />
+              <datalist id="brand-options">
+                {brands.map((brand) => (
+                  <option key={brand} value={brand} />
+                ))}
+              </datalist>
             </label>
 
             <label className="field">

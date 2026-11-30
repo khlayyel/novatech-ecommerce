@@ -99,6 +99,15 @@ const HomePage = () => {
     return family?.subcategories ?? [];
   }, [tree, category]);
 
+  const resetFilters = () => {
+    setGroup('');
+    setCategory('');
+    setSubcategory('');
+    setSearchInput('');
+    setSearch('');
+    setSort('recent');
+  };
+
   const loadMore = async () => {
     setLoadingMore(true);
     try {
@@ -165,8 +174,10 @@ const HomePage = () => {
           </p>
         </header>
 
-        <div className="catalog__toolbar">
-          <div className="catalog__cascade">
+        <div className="catalog__layout">
+          <aside className="catalog__aside card" aria-label={t('home.filters')}>
+            <h3 className="catalog__aside-title">{t('home.filters')}</h3>
+            <div className="catalog__filters">
             <label className="field">
               <span>{t('home.category')}</span>
               <select
@@ -217,32 +228,43 @@ const HomePage = () => {
                 ))}
               </select>
             </label>
-          </div>
+            </div>
 
-          <div className="catalog__controls">
-            <select
-              className="input input--select"
-              aria-label={t('home.sort')}
-              value={sort}
-              onChange={(event) => setSort(event.target.value)}
-            >
-              <option value="recent">{t('home.sortRecent')}</option>
-              <option value="price-asc">{t('home.sortPriceAsc')}</option>
-              <option value="price-desc">{t('home.sortPriceDesc')}</option>
-            </select>
-          </div>
-        </div>
+            <label className="field">
+              <span>{t('home.search')}</span>
+              <input
+                type="search"
+                className="input"
+                placeholder={t('home.search')}
+                aria-label={t('home.search')}
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+              />
+            </label>
 
-        <div className="catalog__search">
-          <input
-            type="search"
-            className="input"
-            placeholder={t('home.search')}
-            aria-label={t('home.search')}
-            value={searchInput}
-            onChange={(event) => setSearchInput(event.target.value)}
-          />
-        </div>
+            <label className="field">
+              <span>{t('home.sort')}</span>
+              <select
+                className="input input--select"
+                aria-label={t('home.sort')}
+                value={sort}
+                onChange={(event) => setSort(event.target.value)}
+              >
+                <option value="recent">{t('home.sortRecent')}</option>
+                <option value="price-asc">{t('home.sortPriceAsc')}</option>
+                <option value="price-desc">{t('home.sortPriceDesc')}</option>
+              </select>
+            </label>
+
+            <button type="button" className="button button--ghost button--sm button--full" onClick={resetFilters}>
+              {t('home.reset')}
+            </button>
+          </aside>
+
+          <div className="catalog__results">
+            <div className="catalog__results-bar">
+              <p className="muted small">{t('home.results', { count: total })}</p>
+            </div>
 
         <ProductList
           products={products}
@@ -260,6 +282,8 @@ const HomePage = () => {
             </button>
           </div>
         )}
+          </div>
+        </div>
       </section>
     </>
   );

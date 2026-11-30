@@ -23,6 +23,8 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/admin/stock', labelKey: 'admin.nav.stock', icon: 'stock' },
   { to: '/admin/orders', labelKey: 'admin.nav.orders', icon: 'orders' },
   { to: '/admin/users', labelKey: 'admin.nav.users', icon: 'users' },
+  { to: '/admin/brands', labelKey: 'admin.nav.brands', icon: 'brands' },
+  { to: '/admin/settings', labelKey: 'admin.nav.settings', icon: 'settings' },
   { to: '/admin/security', labelKey: 'admin.nav.security', icon: 'security' }
 ];
 
@@ -32,6 +34,8 @@ const PAGE_TITLES: Record<string, string> = {
   '/admin/stock': 'admin.pages.stock',
   '/admin/orders': 'admin.pages.orders',
   '/admin/users': 'admin.pages.users',
+  '/admin/brands': 'admin.pages.brands',
+  '/admin/settings': 'admin.pages.settings',
   '/admin/security': 'admin.pages.security',
   '/admin': 'admin.pages.dashboard'
 };
@@ -43,6 +47,8 @@ const PAGE_SUBTITLES: Record<string, string> = {
   '/admin/stock': 'Suivi et réapprovisionnement',
   '/admin/orders': 'Traitement et expédition',
   '/admin/users': 'Comptes, rôles et achats',
+  '/admin/brands': 'Marques et logos de la boutique',
+  '/admin/settings': 'Identité, contact et réseaux sociaux',
   '/admin/security': 'Protection et journal d’audit'
 };
 

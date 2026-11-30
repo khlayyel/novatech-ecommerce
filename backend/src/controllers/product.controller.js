@@ -62,7 +62,7 @@ export const getProducts = asyncHandler(async (req, res) => {
 });
 
 /** Champs modifiables par un administrateur (liste blanche anti-mass-assignment). */
-const PRODUCT_FIELDS = ['name', 'description', 'price', 'category', 'subcategory', 'stock', 'imageUrl', 'imageUrls'];
+const PRODUCT_FIELDS = ['name', 'description', 'price', 'category', 'brand', 'subcategory', 'stock', 'imageUrl', 'imageUrls'];
 
 const normalizeImageUrls = (input) => {
   if (!Array.isArray(input)) return [];

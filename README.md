@@ -168,6 +168,8 @@ Un rôle `admin` ouvre `/admin`, protégé côté client **et** côté serveur :
 | `/admin/stock` | Ajustement rapide du stock, filtres *stock faible / épuisé*, valeur d'inventaire |
 | `/admin/orders` | Toutes les commandes, filtrage par statut, détail dépliable (articles, dates), passage *payée → expédiée → livrée*, export CSV |
 | `/admin/users` | Comptes clients, commandes et total dépensé, promotion / rétrogradation, export CSV |
+| `/admin/brands` | Marques : création, édition, suppression, logo par glisser-déposer, site web ; logos affichés dans le footer |
+| `/admin/settings` | Paramètres stockés en base : nom de l'application, email, téléphone, fax, adresse, horaires d'ouverture et réseaux sociaux |
 | `/admin/security` | Posture de sécurité et journal d'audit horodaté de toutes les actions admin |
 
 Les écrans **Produits**, **Commandes** et **Clients** proposent un **export CSV** (séparateur `;`, BOM UTF-8) directement ouvrable dans Excel.

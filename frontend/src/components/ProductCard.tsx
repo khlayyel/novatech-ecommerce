@@ -30,6 +30,7 @@ const ProductCard = ({ product, onAdd, adding = false }: ProductCardProps) => {
         <h3 className="product-card__name">
           <Link to={`/products/${product._id}`}>{product.name}</Link>
         </h3>
+        {product.brand && <span className="product-card__brand">{product.brand}</span>}
         <p className="product-card__description">{product.description}</p>
 
         <div className="product-card__meta">

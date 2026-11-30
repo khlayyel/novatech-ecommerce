@@ -3,6 +3,7 @@ import { assertServerEnv } from './config/env.js';
 import { connectDatabase } from './config/db.js';
 import Product from './models/Product.js';
 import Category from './models/Category.js';
+import Brand from './models/Brand.js';
 import User from './models/User.js';
 
 /**
@@ -230,6 +231,15 @@ const PRODUCTS = [
   }
 ];
 
+const BRANDS = ['NovaTech', 'ClearView', 'GraphiCore', 'Titan'];
+
+const brandFor = (name) => {
+  if (name.startsWith('ClearView')) return 'ClearView';
+  if (name.startsWith('GraphiCore')) return 'GraphiCore';
+  if (name.startsWith('Titan')) return 'Titan';
+  return 'NovaTech';
+};
+
 const CATEGORIES = [
   {
     group: 'Ordinateurs & composants',
@@ -320,10 +330,18 @@ const seed = async () => {
     const products = await Product.insertMany(
       PRODUCTS.map((product) => ({
         ...product,
-        subcategory: SUBCATEGORIES[product.name] || ''
+        subcategory: SUBCATEGORIES[product.name] || '',
+        brand: brandFor(product.name)
       }))
     );
     console.log(`✓ ${products.length} produits insérés.`);
+
+    await Brand.bulkWrite(
+      BRANDS.map((name) => ({
+        updateOne: { filter: { name }, update: { $setOnInsert: { name } }, upsert: true }
+      }))
+    );
+    console.log(`✓ ${BRANDS.length} marques synchronisées.`);
 
     await Category.bulkWrite(
       CATEGORIES.map((category) => ({

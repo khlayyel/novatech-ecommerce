@@ -50,7 +50,8 @@
     "contact": "Contact",
     "email": "contact@novatech.fr",
     "hours": "Lun–Ven · 9h–18h",
-    "secure": "Paiement 100 % sécurisé"
+    "secure": "Paiement 100 % sécurisé",
+    "rights": "Tous droits réservés."
   },
   "home": {
     "badge": "Boutique de matériel informatique",
@@ -76,7 +77,10 @@
     "sortPriceAsc": "Prix croissant",
     "sortPriceDesc": "Prix décroissant",
     "loadMore": "Afficher plus ({shown}/{total})",
-    "loadingMore": "Chargement…"
+    "loadingMore": "Chargement…",
+    "filters": "Filtrer les produits",
+    "reset": "Réinitialiser",
+    "results": "{count} résultat(s)"
   },
   "product": {
     "add": "Ajouter au panier",
@@ -121,7 +125,9 @@
       "stock": "Stocks",
       "orders": "Commandes",
       "users": "Clients",
-      "security": "Sécurité"
+      "security": "Sécurité",
+      "brands": "Marques",
+      "settings": "Paramètres"
     },
     "pages": {
       "dashboard": "Tableau de bord",
@@ -130,7 +136,9 @@
       "stock": "Gestion des stocks",
       "orders": "Commandes",
       "users": "Clients & rôles",
-      "security": "Sécurité & journal"
+      "security": "Sécurité & journal",
+      "brands": "Marques",
+      "settings": "Paramètres"
     }
   },
   "assistant": {
@@ -153,5 +161,6 @@
     "suggestAdmin1": "Chiffre d'affaires des 7 derniers jours",
     "suggestAdmin2": "Quels produits sont en stock faible ?",
     "suggestAdmin3": "Top 5 des ventes ce mois-ci"
-  }
+  },
+  "auto": {}
 }

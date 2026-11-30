@@ -29,6 +29,12 @@ const productSchema = new mongoose.Schema(
       trim: true,
       maxlength: [60, 'La catégorie ne peut pas dépasser 60 caractères']
     },
+    brand: {
+      type: String,
+      trim: true,
+      maxlength: [80, 'La marque ne peut pas dépasser 80 caractères'],
+      default: ''
+    },
     subcategory: {
       type: String,
       trim: true,

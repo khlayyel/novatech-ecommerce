@@ -14,6 +14,7 @@ export interface Product {
   description: string;
   price: number;
   category: Category | string;
+  brand?: string;
   subcategory?: string;
   stock: number;
   imageUrl: string;
@@ -89,6 +90,7 @@ export interface ProductInput {
   description: string;
   price: number;
   category: Category | string;
+  brand?: string;
   subcategory?: string;
   stock: number;
   imageUrl?: string;
@@ -119,6 +121,30 @@ export interface CategoryInput {
 export interface CategoryGroup {
   name: string;
   imageUrl: string;
+}
+
+export interface Brand {
+  _id: string;
+  name: string;
+  logoUrl: string;
+  website: string;
+}
+
+export interface BrandInput {
+  name: string;
+  logoUrl?: string;
+  website?: string;
+}
+
+export interface ShopSettings {
+  appName: string;
+  email: string;
+  phone: string;
+  fax: string;
+  address: string;
+  hoursOpen: string;
+  hoursClose: string;
+  social: Record<string, string>;
 }
 
 export interface AdminOrderCustomer {
