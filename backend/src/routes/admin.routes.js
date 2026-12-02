@@ -19,7 +19,10 @@ import {
   getCategoryById,
   createCategory,
   updateCategory,
-  deleteCategory
+  deleteCategory,
+  createSubcategory,
+  updateSubcategory,
+  deleteSubcategory
 } from '../controllers/category.controller.js';
 import {
   exportOrdersCsv,
@@ -27,7 +30,7 @@ import {
   exportUsersCsv
 } from '../controllers/export.controller.js';
 import { uploadImage, deleteMedia } from '../controllers/media.controller.js';
-import { upsertCategoryGroup } from '../controllers/category-group.controller.js';
+import { upsertCategoryGroup, updateCategoryGroup, deleteCategoryGroup } from '../controllers/category-group.controller.js';
 import { updateSettings } from '../controllers/settings.controller.js';
 import { createBrand, updateBrand, deleteBrand } from '../controllers/brand.controller.js';
 
@@ -51,6 +54,9 @@ router.get('/categories/:id', getCategoryById);
 router.post('/categories', createCategory);
 router.put('/categories/:id', updateCategory);
 router.delete('/categories/:id', deleteCategory);
+router.post('/categories/:id/subcategories', createSubcategory);
+router.put('/categories/:id/subcategories/:name', updateSubcategory);
+router.delete('/categories/:id/subcategories/:name', deleteSubcategory);
 
 router.get('/users', listAdminUsers);
 router.patch('/users/:id/role', updateUserRole);
@@ -64,6 +70,8 @@ router.get('/export/users.csv', exportUsersCsv);
 router.post('/uploads', uploadImage);
 router.delete('/uploads', deleteMedia);
 router.put('/category-groups', upsertCategoryGroup);
+router.put('/category-groups/:id', updateCategoryGroup);
+router.delete('/category-groups/:id', deleteCategoryGroup);
 router.put('/settings', updateSettings);
 router.post('/brands', createBrand);
 router.put('/brands/:id', updateBrand);

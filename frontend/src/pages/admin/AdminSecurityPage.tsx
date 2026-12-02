@@ -89,7 +89,7 @@ const AdminSecurityPage = () => {
       {
         key: 'ip',
         label: 'IP',
-        sortable: false,
+        sortValue: (entry) => entry.ip || '',
         render: (entry) => <span className="mono">{entry.ip || '—'}</span>
       }
     ],

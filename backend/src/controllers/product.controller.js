@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
+import CategoryGroup from '../models/CategoryGroup.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ApiError } from '../middleware/error.js';
 import { logAdminAction } from '../services/audit.service.js';
@@ -143,8 +144,32 @@ export const createProduct = asyncHandler(async (req, res) => {
     data.imageUrls = [String(data.imageUrl).trim()];
   }
 
-  const product = await Product.create(data);
-  await logAdminAction(req, 'product.create', product.name, { price: product.price, stock: product.stock });
+  const family = await Category.findOne({ name: String(data.category || '') });
+  if (family && !family.code) {
+    family.code = `FAM-${String((await Category.countDocuments()) + 1).padStart(3, '0')}`;
+    await family.save();
+  }
+  const group = family?.group ? await CategoryGroup.findOne({ name: family.group }) : null;
+  const groupCode = group?.code || 'CAT-000';
+  const familyCode = family?.code || 'FAM-000';
+  let subfamilyCode = 'SF-0000';
+  if (family && data.subcategory) {
+    const codes = Object.fromEntries(family.subcategoryCodes ?? []);
+    if (!codes[data.subcategory]) {
+      const allFamilies = await Category.find({}, { subcategoryCodes: 1 }).lean();
+      const usedCodes = new Set(allFamilies.flatMap((item) => Object.values(item.subcategoryCodes || {})));
+      let number = 1;
+      while (usedCodes.has(`SF-${String(number).padStart(4, '0')}`)) number += 1;
+      codes[data.subcategory] = `SF-${String(number).padStart(4, '0')}`;
+      family.subcategoryCodes = codes;
+      await family.save();
+    }
+    subfamilyCode = codes[data.subcategory];
+  }
+  const product = new Product(data);
+  product.reference = `${groupCode}-${familyCode}-${subfamilyCode}-${product._id.toString().toUpperCase()}`;
+  await product.save();
+  await logAdminAction(req, 'product.create', product.name, { reference: product.reference, price: product.price, stock: product.stock });
   res.status(201).json(product);
 });
 

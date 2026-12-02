@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Panel from '../../components/ui/Panel';
 import ImageDropzone from '../../components/ui/ImageDropzone';
 import Spinner from '../../components/Spinner';
@@ -40,6 +40,7 @@ const AdminCategoryFormPage = () => {
   const { id } = useParams<{ id: string }>();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useToast();
 
   const [form, setForm] = useState<CategoryForm>(EMPTY_FORM);
@@ -69,6 +70,7 @@ const AdminCategoryFormPage = () => {
         }
         merged.sort((left, right) => left.name.localeCompare(right.name, 'fr'));
         setGroups(merged);
+        if (!id) setForm((current) => ({ ...current, group: (location.state as { group?: string } | null)?.group || current.group }));
 
         if (id) {
           const category = await getCategory(id);
@@ -95,7 +97,7 @@ const AdminCategoryFormPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, location.state]);
 
   // Le visuel de la catégorie de niveau 1 suit le nom saisi.
   useEffect(() => {

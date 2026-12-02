@@ -50,6 +50,7 @@ const AdminProductFormPage = () => {
   const [brands, setBrands] = useState<string[]>([]);
   const [form, setForm] = useState<ProductForm>(EMPTY_FORM);
   const [images, setImages] = useState<string[]>([]);
+  const [reference, setReference] = useState('Générée automatiquement à la création');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -73,6 +74,7 @@ const AdminProductFormPage = () => {
         if (id) {
           const product = await productsApi.getProduct(id);
           if (cancelled) return;
+          setReference(product.reference || 'Référence historique non renseignée');
           setForm({
             name: product.name,
             description: product.description,
@@ -203,6 +205,11 @@ const AdminProductFormPage = () => {
       >
         <form onSubmit={handleSubmit}>
           <div className="admin-form__grid">
+            <label className="field">
+              <span>Référence</span>
+              <input className="input" value={reference} readOnly aria-label="Référence produit générée automatiquement" />
+              {!isEdit && <small className="muted">Générée automatiquement à l’enregistrement à partir des codes de catégorie, famille et sous-famille, puis de l’identifiant produit.</small>}
+            </label>
             <label className="field">
               <span>Nom</span>
               <input

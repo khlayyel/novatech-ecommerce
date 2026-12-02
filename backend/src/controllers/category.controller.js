@@ -1,4 +1,5 @@
 import Category from '../models/Category.js';
+
 import Product from '../models/Product.js';
 import mongoose from 'mongoose';
 import { asyncHandler } from '../utils/asyncHandler.js';
@@ -7,6 +8,41 @@ import { logAdminAction } from '../services/audit.service.js';
 import { deleteMediaByUrls } from '../services/media.service.js';
 
 const normalizeName = (value) => String(value ?? '').trim();
+
+const nextFamilyCode = async () => {
+  let number = (await Category.countDocuments()) + 1;
+  let code = `FAM-${String(number).padStart(3, '0')}`;
+  while (await Category.exists({ code })) code = `FAM-${String(++number).padStart(3, '0')}`;
+  return code;
+};
+
+const nextSubfamilyCode = async () => {
+  const families = await Category.find({}, { subcategoryCodes: 1 }).lean();
+  const used = new Set(families.flatMap((family) => Object.values(family.subcategoryCodes || {})));
+  let number = 1;
+  let code = `SF-${String(number).padStart(4, '0')}`;
+  while (used.has(code)) code = `SF-${String(++number).padStart(4, '0')}`;
+  return code;
+};
+
+const ensureSubfamilyCodes = async (family) => {
+  const codes = Object.fromEntries(family.subcategoryCodes ?? []);
+  let changed = false;
+  for (const name of family.subcategories) {
+    if (!codes[name]) {
+      codes[name] = await nextSubfamilyCode();
+      changed = true;
+    }
+  }
+  for (const name of Object.keys(codes)) {
+    if (!family.subcategories.includes(name)) { delete codes[name]; changed = true; }
+  }
+  if (changed) {
+    family.subcategoryCodes = codes;
+    await family.save();
+  }
+  return codes;
+};
 
 const normalizeSubcategories = (input) => {
   if (input === undefined) return undefined;
@@ -73,6 +109,13 @@ const normalizeBannerUrls = (input) => {
  */
 export const listCategories = asyncHandler(async (_req, res) => {
   const categories = await Category.find().sort({ name: 1 });
+  for (const category of categories) {
+    if (!category.code || category.subcategories.some((name) => !category.subcategoryCodes?.get(name))) {
+      if (!category.code) category.code = await nextFamilyCode();
+      await ensureSubfamilyCodes(category);
+      if (category.isModified()) await category.save();
+    }
+  }
   res.json(categories);
 });
 
@@ -99,12 +142,16 @@ export const createCategory = asyncHandler(async (req, res) => {
 
   const subcategories = normalizeSubcategories(req.body.subcategories) ?? [];
   const images = normalizeImageMap(req.body.subcategoryImages) ?? {};
+  const subcategoryCodes = {};
+  for (const subcategory of subcategories) subcategoryCodes[subcategory] = await nextSubfamilyCode();
 
   const category = await Category.create({
+    code: await nextFamilyCode(),
     group: normalizeName(req.body.group),
     name,
     description: normalizeName(req.body.description),
     subcategories,
+    subcategoryCodes,
     imageUrl: normalizeName(req.body.imageUrl),
     subcategoryImages: pruneImageMap(images, subcategories),
     bannerUrls: normalizeBannerUrls(req.body.bannerUrls) ?? []
@@ -145,8 +192,13 @@ export const updateCategory = asyncHandler(async (req, res) => {
   }
   const subcategories = normalizeSubcategories(req.body.subcategories);
   if (subcategories !== undefined) {
+    const currentCodes = Object.fromEntries(category.subcategoryCodes ?? []);
+    const nextCodes = {};
+    for (const subcategory of subcategories) nextCodes[subcategory] = currentCodes[subcategory] || await nextSubfamilyCode();
     category.subcategories = subcategories;
+    category.subcategoryCodes = nextCodes;
   }
+  if (!category.code) category.code = await nextFamilyCode();
   if (req.body.imageUrl !== undefined) {
     category.imageUrl = normalizeName(req.body.imageUrl);
   }
@@ -186,6 +238,61 @@ export const updateCategory = asyncHandler(async (req, res) => {
  * DELETE /api/admin/categories/:id
  * Refusé si des produits utilisent encore la famille.
  */
+export const createSubcategory = asyncHandler(async (req, res) => {
+  const family = await Category.findById(req.params.id);
+  if (!family) throw new ApiError(404, 'Famille introuvable');
+  const name = normalizeName(req.body.name);
+  if (name.length < 2 || name.length > 60) throw new ApiError(400, 'Le nom doit contenir entre 2 et 60 caractères');
+  if (family.subcategories.some((value) => value.toLowerCase() === name.toLowerCase())) throw new ApiError(409, 'Cette sous-famille existe déjà');
+  family.subcategories.push(name);
+  const codes = Object.fromEntries(family.subcategoryCodes ?? []);
+  codes[name] = await nextSubfamilyCode();
+  family.subcategoryCodes = codes;
+  if (!family.code) family.code = await nextFamilyCode();
+  await family.save();
+  await logAdminAction(req, 'subcategory.create', name, { family: family.name });
+  res.status(201).json(family);
+});
+
+export const updateSubcategory = asyncHandler(async (req, res) => {
+  const family = await Category.findById(req.params.id);
+  if (!family) throw new ApiError(404, 'Famille introuvable');
+  const previousName = req.params.name;
+  const index = family.subcategories.findIndex((value) => value === previousName);
+  if (index < 0) throw new ApiError(404, 'Sous-famille introuvable');
+  const name = normalizeName(req.body.name);
+  if (name.length < 2 || name.length > 60) throw new ApiError(400, 'Le nom doit contenir entre 2 et 60 caractères');
+  if (family.subcategories.some((value, current) => current !== index && value.toLowerCase() === name.toLowerCase())) throw new ApiError(409, 'Cette sous-famille existe déjà');
+  family.subcategories[index] = name;
+  const codes = Object.fromEntries(family.subcategoryCodes ?? []);
+  if (codes[previousName]) { codes[name] = codes[previousName]; delete codes[previousName]; }
+  family.subcategoryCodes = codes;
+  const images = Object.fromEntries(family.subcategoryImages ?? []);
+  if (images[previousName]) { images[name] = images[previousName]; delete images[previousName]; }
+  family.subcategoryImages = images;
+  await family.save();
+  await Product.updateMany({ category: family.name, subcategory: previousName }, { $set: { subcategory: name } });
+  await logAdminAction(req, 'subcategory.update', name, { family: family.name, previousName });
+  res.json(family);
+});
+
+export const deleteSubcategory = asyncHandler(async (req, res) => {
+  const family = await Category.findById(req.params.id);
+  if (!family) throw new ApiError(404, 'Famille introuvable');
+  const name = req.params.name;
+  if (!family.subcategories.includes(name)) throw new ApiError(404, 'Sous-famille introuvable');
+  const used = await Product.countDocuments({ category: family.name, subcategory: name });
+  if (used > 0) throw new ApiError(409, `Sous-famille utilisée par ${used} produit(s) : réaffectez-les avant de la supprimer.`);
+  const imageUrl = family.subcategoryImages?.get(name);
+  family.subcategories = family.subcategories.filter((value) => value !== name);
+  family.subcategoryCodes?.delete(name);
+  family.subcategoryImages?.delete(name);
+  await family.save();
+  await deleteMediaByUrls([imageUrl]);
+  await logAdminAction(req, 'subcategory.delete', name, { family: family.name });
+  res.json(family);
+});
+
 export const deleteCategory = asyncHandler(async (req, res) => {
   const category = await Category.findById(req.params.id);
   if (!category) {

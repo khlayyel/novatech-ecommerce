@@ -69,6 +69,7 @@ const Panel = ({
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </span>
+            <span className="panel__heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 9h8M8 13h5M8 17h8" /></svg></span>
             <span className="panel__titles">
               <strong>{title}</strong>
               {subtitle && <small>{subtitle}</small>}
@@ -76,6 +77,7 @@ const Panel = ({
           </button>
         ) : (
           <div className="panel__toggle panel__toggle--static">
+            <span className="panel__heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 9h8M8 13h5M8 17h8" /></svg></span>
             <span className="panel__titles">
               <strong>{title}</strong>
               {subtitle && <small>{subtitle}</small>}

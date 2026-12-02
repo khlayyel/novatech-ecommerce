@@ -183,10 +183,16 @@ function DataTable<T>({
                     key={column.key}
                     style={column.width ? { width: column.width } : undefined}
                     aria-sort={active ? (sort?.direction === 'asc' ? 'ascending' : 'descending') : 'none'}
-                    className={column.align ? `is-${column.align}` : undefined}
+                    className={column.key === 'actions' ? 'is-center' : column.align ? `is-${column.align}` : undefined}
                   >
                     {sortable ? (
-                      <button type="button" className="th-sort" onClick={() => toggleSort(column.key)}>
+                      <button
+                        type="button"
+                        className="th-sort"
+                        onClick={() => toggleSort(column.key)}
+                        aria-label={t('table.sortBy', { column: column.label })}
+                        title={t('table.sortBy', { column: column.label })}
+                      >
                         <span>{column.label}</span>
                         <span className={`th-sort__arrow${active ? ' th-sort__arrow--active' : ''}`} aria-hidden="true">
                           {active ? (sort?.direction === 'asc' ? '▲' : '▼') : '↕'}
@@ -210,7 +216,7 @@ function DataTable<T>({
                 <Fragment key={key}>
                   <tr>
                     {columns.map((column) => (
-                      <td key={column.key} className={column.align ? `is-${column.align}` : undefined}>
+                      <td key={column.key} className={column.key === 'actions' ? 'is-center' : column.align ? `is-${column.align}` : undefined}>
                         {column.render ? column.render(row) : String((row as Record<string, unknown>)[column.key] ?? '')}
                       </td>
                     ))}

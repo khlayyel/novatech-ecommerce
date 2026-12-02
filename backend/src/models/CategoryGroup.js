@@ -14,6 +14,8 @@ const categoryGroupSchema = new mongoose.Schema(
       minlength: 2,
       maxlength: 60
     },
+    code: { type: String, trim: true, uppercase: true, default: '' },
+    description: { type: String, trim: true, maxlength: 240, default: '' },
     imageUrl: { type: String, trim: true, default: '' }
   },
   { timestamps: true }

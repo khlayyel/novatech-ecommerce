@@ -58,7 +58,7 @@ novatech-ecommerce/
 │   │   ├── app.js              # assemblage Express (CORS, helmet, routes)
 │   │   ├── server.js           # démarrage + arrêt propre
 │   │   └── seed.js             # 24 produits + comptes démo et admin
-│   ├── tests/                  # 6 suites Jest/Supertest (base en mémoire)
+│   ├── tests/                  # 9 suites Jest/Supertest (base en mémoire)
 │   └── scripts/smoke.mjs       # smoke test de bout en bout (paiement réel test)
 ├── frontend/                   # SPA React + TypeScript
 │   ├── src/
@@ -72,7 +72,7 @@ novatech-ecommerce/
 │   │   ├── pages/              # Accueil, fiche produit, panier, paiement, suivi, auth
 │   │   ├── pages/admin/        # tableau de bord, produits, catégories, stocks, commandes, clients, sécurité
 │   │   ├── types/              # types partagés
-│   │   └── __tests__/          # 14 suites Jest/RTL
+│   │   └── __tests__/          # 19 suites Jest/RTL
 │   └── public/images/products/ # 24 illustrations SVG du catalogue
 ├── .github/workflows/          # ci.yml (tests) + deploy.yml (CD)
 ├── Dockerfile.backend / Dockerfile.frontend / nginx.conf
@@ -88,10 +88,10 @@ novatech-ecommerce/
 ## 🗄️ Modèle de données (Mongoose)
 
 ### Product
-`name` · `description` · `price` (euros, converti en centimes pour Stripe) · `category` (nom de famille) · `subcategory` (sous-famille, optionnelle) · `stock` (entier ≥ 0) · `imageUrl` · `timestamps`
+`reference` (générée automatiquement à la création) · `name` · `description` · `price` (euros, converti en centimes pour Stripe) · `category` (nom de famille) · `subcategory` (sous-famille, optionnelle) · `stock` (entier ≥ 0) · `imageUrl` · `timestamps`
 
 ### Category — familles et sous-familles
-`name` (unique) · `description` · `subcategories[]` · `timestamps` — renommer une famille met à jour en cascade les produits qui la référencent.
+`code` · `name` (unique) · `description` · `subcategories[]` et leurs codes · `timestamps` — renommer une famille met à jour en cascade les produits qui la référencent.
 
 ### AuditLog — piste d'audit de l'administration
 `actor?` · `actorEmail` · `action` · `target` · `meta` · `ip` · `createdAt`
@@ -164,7 +164,7 @@ Un rôle `admin` ouvre `/admin`, protégé côté client **et** côté serveur :
 |---|---|
 | `/admin` | Indicateurs, courbe de CA sur 14 jours, répartition des commandes, meilleures ventes, valeur du stock, dernières commandes |
 | `/admin/products` | Liste, recherche, suppression · **création** `/admin/products/new` · **édition** `/admin/products/:id/edit` (formulaire prérempli) |
-| `/admin/categories` | Liste en tableau, suppression · **création** `/admin/categories/new` · **édition** `/admin/categories/:id/edit` (formulaire prérempli, renommage en cascade) |
+| `/admin/categories` | Tableaux séparés Catégories / Familles / Sous-familles · création catégorie, famille et sous-famille par modale · édition famille sur `/admin/categories/:id/edit` · suppression protégée et renommage en cascade |
 | `/admin/stock` | Ajustement rapide du stock, filtres *stock faible / épuisé*, valeur d'inventaire |
 | `/admin/orders` | Toutes les commandes, filtrage par statut, détail dépliable (articles, dates), passage *payée → expédiée → livrée*, export CSV |
 | `/admin/users` | Comptes clients, commandes et total dépensé, promotion / rétrogradation, export CSV |
@@ -174,7 +174,7 @@ Un rôle `admin` ouvre `/admin`, protégé côté client **et** côté serveur :
 
 Les écrans **Produits**, **Commandes** et **Clients** proposent un **export CSV** (séparateur `;`, BOM UTF-8) directement ouvrable dans Excel.
 
-**CRUD en pages dédiées** : chaque ajout et chaque modification ouvre sa propre page (`/new`, `/:id/edit`) avec son endpoint dédié (`POST`, `PUT`, `DELETE`). Le formulaire d'édition est chargé depuis l'API et **prérempli avec les données réelles** de l'élément ; l'annulation ramène à la liste.
+**CRUD admin** : les produits sont créés et modifiés sur des pages dédiées (`/admin/products/new`, `/admin/products/:id/edit`) avec formulaire prérempli à l'édition. Les catégories et sous-familles se créent/se modifient dans des modales ; la création des familles se fait aussi par modale, tandis que leur édition utilise une page dédiée. Les suppressions sont protégées lorsque des produits ou éléments enfants sont associés.
 
 **Images par glisser-déposer** : un composant unique `ImageDropzone` équipe les formulaires. Les fichiers sont envoyés à l'API et stockés en base (médias persistants, 2 Mo max, PNG/JPEG/WebP/GIF). Un produit accepte **jusqu'à 5 images** (la première sert de visuel principal, réordonnancement par glisser) et la fiche produit les affiche en **galerie de vignettes** ; une famille, une sous-famille et une catégorie de niveau 1 ont chacune leur visuel.
 
@@ -282,8 +282,9 @@ Application : **http://localhost:5173** — API : **http://localhost:5000/api/he
 | `VITE_API_URL` | URL de l'API | `http://localhost:5000/api` |
 | `VITE_STRIPE_PUBLIC_KEY` | Clé **publique** Stripe (test) | `pk_test_…` |
 
-> **Compte de démonstration** (créé par le seed) : `demo@novatech.fr` / `Demo1234!`
-> **Compte administrateur** : `admin@novatech.fr` / `Admin1234!` — accès à l'espace `/admin` (tableau de bord, produits, commandes).
+> Des comptes de démonstration sont créés par le seed local. Leurs identifiants
+> sont définis dans le code de seed ; ne pas réutiliser ces identifiants en production.
+> Créez un compte administrateur sécurisé pour tout déploiement public.
 
 ---
 
@@ -295,6 +296,8 @@ npm test                 # backend puis frontend
 npm test --prefix backend
 npm test --prefix frontend
 ```
+
+Dernière vérification locale le 02/12/2026 : **9 suites / 119 tests backend** et **19 suites / 75 tests frontend**. Le build et les deux linters passent.
 
 | Suite | Contenu |
 |---|---|

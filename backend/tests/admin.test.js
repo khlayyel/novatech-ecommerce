@@ -8,6 +8,7 @@ const { default: Product } = await import('../src/models/Product.js');
 const { default: Order } = await import('../src/models/Order.js');
 const { default: User } = await import('../src/models/User.js');
 const { default: Category } = await import('../src/models/Category.js');
+const { default: CategoryGroup } = await import('../src/models/CategoryGroup.js');
 const { default: AuditLog } = await import('../src/models/AuditLog.js');
 
 const bearer = (token) => ({ Authorization: `Bearer ${token}` });
@@ -439,6 +440,65 @@ describe('Catégories et sous-catégories (admin)', () => {
 
     const updated = await Product.findById(product._id);
     expect(updated.category).toBe('Réseau & WiFi');
+  });
+
+  it('génère les codes de famille et sous-famille et une référence produit composée', async () => {
+    const admin = await loginAdmin(app);
+    const group = await CategoryGroup.create({ name: 'Informatique', code: 'CAT-001' });
+    const family = await request(app).post('/api/admin/categories').set(bearer(admin.body.token)).send({
+      group: group.name,
+      name: 'Composants',
+      subcategories: ['Mémoire']
+    });
+    expect(family.statusCode).toBe(201);
+    expect(family.body.code).toMatch(/^FAM-/);
+    expect(family.body.subcategoryCodes.Mémoire).toMatch(/^SF-/);
+
+    const product = await request(app).post('/api/admin/products').set(bearer(admin.body.token)).send({
+      name: 'Mémoire test', description: 'Description test', price: 10,
+      category: 'Composants', subcategory: 'Mémoire', stock: 1
+    });
+    expect(product.statusCode).toBe(201);
+    expect(product.body.reference).toMatch(/^CAT-001-FAM-\d{3}-SF-\d{4}-[A-F0-9]{24}$/);
+  });
+
+  it('crée, renomme et supprime les sous-familles avec leurs références produit', async () => {
+    const family = await Category.create({ group: 'Informatique', name: 'Réseau', subcategories: [] });
+    const admin = await loginAdmin(app);
+    const created = await request(app).post(`/api/admin/categories/${family._id}/subcategories`).set(bearer(admin.body.token)).send({ name: 'Wi-Fi' });
+    expect(created.statusCode).toBe(201);
+    const product = await createProduct({ category: 'Réseau', subcategory: 'Wi-Fi' });
+    const renamed = await request(app).put(`/api/admin/categories/${family._id}/subcategories/Wi-Fi`).set(bearer(admin.body.token)).send({ name: 'WiFi 6' });
+    expect(renamed.statusCode).toBe(200);
+    expect((await Product.findById(product._id)).subcategory).toBe('WiFi 6');
+    const blocked = await request(app).delete(`/api/admin/categories/${family._id}/subcategories/WiFi%206`).set(bearer(admin.body.token));
+    expect(blocked.statusCode).toBe(409);
+  });
+
+  it('enregistre et modifie la description des catégories parentes', async () => {
+    const admin = await loginAdmin(app);
+    const headers = bearer(admin.body.token);
+    const created = await request(app).put('/api/admin/category-groups').set(headers).send({ name: 'Informatique', code: 'INFO', description: 'Matériel informatique' });
+    expect(created.statusCode).toBe(200);
+    expect(created.body.description).toBe('Matériel informatique');
+
+    const updated = await request(app).put(`/api/admin/category-groups/${created.body._id}`).set(headers).send({ name: 'Informatique', description: 'Ordinateurs et composants' });
+    expect(updated.statusCode).toBe(200);
+    expect(updated.body.description).toBe('Ordinateurs et composants');
+
+    const invalid = await request(app).put(`/api/admin/category-groups/${created.body._id}`).set(headers).send({ name: 'Informatique', description: 'x'.repeat(241) });
+    expect(invalid.statusCode).toBe(400);
+  });
+
+  it('renomme une catégorie parente avec ses familles et refuse sa suppression si elle contient des familles', async () => {
+    const group = await CategoryGroup.create({ name: 'Informatique' });
+    await Category.create({ group: 'Informatique', name: 'Réseau' });
+    const admin = await loginAdmin(app);
+    const renamed = await request(app).put(`/api/admin/category-groups/${group._id}`).set(bearer(admin.body.token)).send({ name: 'Réseau & informatique' });
+    expect(renamed.statusCode).toBe(200);
+    expect((await Category.findOne({ name: 'Réseau' })).group).toBe('Réseau & informatique');
+    const blocked = await request(app).delete(`/api/admin/category-groups/${group._id}`).set(bearer(admin.body.token));
+    expect(blocked.statusCode).toBe(409);
   });
 
   it('refuse la suppression d\'une famille utilisée (409)', async () => {

@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
  */
 const productSchema = new mongoose.Schema(
   {
+    reference: { type: String, trim: true, uppercase: true, unique: true, sparse: true },
     name: {
       type: String,
       required: [true, 'Le nom du produit est requis'],

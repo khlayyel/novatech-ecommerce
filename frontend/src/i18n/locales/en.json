@@ -23,7 +23,8 @@
     "empty": "Nothing to display.",
     "previous": "Previous page",
     "next": "Next page",
-    "search": "Search in the table…"
+    "search": "Search in the table…",
+    "sortBy": "Sort by {column}"
   },
   "nav": {
     "catalog": "Catalog",

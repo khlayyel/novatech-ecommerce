@@ -10,6 +10,7 @@ export type Category =
 
 export interface Product {
   _id: string;
+  reference?: string;
   name: string;
   description: string;
   price: number;
@@ -99,6 +100,8 @@ export interface ProductInput {
 
 export interface CategoryInfo {
   _id: string;
+  code?: string;
+  subcategoryCodes?: Record<string, string>;
   group?: string;
   name: string;
   description: string;
@@ -121,7 +124,10 @@ export interface CategoryInput {
 }
 
 export interface CategoryGroup {
+  _id?: string;
+  code?: string;
   name: string;
+  description?: string;
   imageUrl: string;
 }
 

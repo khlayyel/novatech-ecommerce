@@ -112,6 +112,12 @@ const AdminProductsPage = () => {
   const columns: Column<Product>[] = useMemo(
     () => [
       {
+        key: 'reference',
+        label: 'Référence',
+        sortValue: (product) => product.reference || '',
+        render: (product) => <span className="category-code">{product.reference || '—'}</span>
+      },
+      {
         key: 'name',
         label: 'Produit',
         sortValue: (product) => product.name,

@@ -23,7 +23,8 @@
     "empty": "Aucune donnée à afficher.",
     "previous": "Page précédente",
     "next": "Page suivante",
-    "search": "Rechercher dans le tableau…"
+    "search": "Rechercher dans le tableau…",
+    "sortBy": "Trier par {column}"
   },
   "nav": {
     "catalog": "Catalogue",

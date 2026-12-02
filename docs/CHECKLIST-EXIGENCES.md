@@ -46,7 +46,7 @@ Source de vérité : le document du workshop (« Développement d'une Plateforme
 
 | # | Exigence | Implémentation | Vérification |
 |---|---|---|---|
-| 5.1 | Tests unitaires et d'intégration des API | 6 suites, 84 tests, MongoDB en mémoire | ✅ `npm test --prefix backend` |
+| 5.1 | Tests unitaires et d'intégration des API | 9 suites, 119 tests, MongoDB en mémoire | ✅ `npm test --prefix backend` (vérifié le 02/12/2026) |
 | 5.2 | Tests du service Stripe | Service moqué (`jest.unstable_mockModule`) | ✅ `checkout.test.js`, `webhook.test.js` |
 | 5.3 | Isolation des tests | `tests/setup-env.js` + base en mémoire + `clearTestDb` | ✅ |
 
@@ -73,7 +73,7 @@ Source de vérité : le document du workshop (« Développement d'une Plateforme
 
 | # | Exigence | Implémentation | Vérification |
 |---|---|---|---|
-| 8.1 | Tests de composants | 11 suites (ProductCard, ProductList, ProductDetailPage, CartPage, CheckoutForm, LoginPage, OrderDetailPage, App, garde admin, coquille admin, contexte panier) | ✅ `npm test --prefix frontend` |
+| 8.1 | Tests de composants | 19 suites Jest/RTL (dont ProductCard, ProductList, ProductDetailPage, CartPage, CheckoutForm, LoginPage, OrderDetailPage, App, garde admin, coquille admin, contexte panier, DataTable et Panel) | ✅ 75 tests, `npm test --prefix frontend` (vérifié le 02/12/2026) |
 | 8.2 | Rendu conditionnel | Chargement (skeletons), vide, erreur | ✅ tests |
 | 8.3 | Interactions utilisateur | Ajout, quantités, suppression, soumission formulaires | ✅ tests |
 | 8.4 | Gestion des erreurs | Alertes role="alert", bannières, toasts | ✅ tests |
@@ -83,18 +83,20 @@ Source de vérité : le document du workshop (« Développement d'une Plateforme
 | # | Exigence | Implémentation | Vérification |
 |---|---|---|---|
 | 9.1 | Scripts npm (install, build, start, simultané) | `install-all`, `build`, `start`, `dev` (concurrently) | ✅ |
-| 9.2 | Fichiers Docker | `Dockerfile.backend`, `Dockerfile.frontend` (multi-stage + nginx), `docker-compose.yml` (mongo+api+web) | ✅ écrits (Docker non testé localement — absent de la machine) |
+| 9.2 | Fichiers Docker | `Dockerfile.backend`, `Dockerfile.frontend` (multi-stage + nginx), `docker-compose.yml` (mongo+api+web) | ✅ stack construite et lancée localement avec Docker Desktop ; frontend `/admin/categories` HTTP 200, santé API vérifiée |
 | 9.3 | Pipeline GitHub Actions (tests + déploiement) | `ci.yml` (lint, tests, build sur chaque push) + `deploy.yml` (Render + Vercel sur main, piloté par secrets) | ✅ |
 
 ## Module 10 — Déploiement effectif
 
 | # | Exigence | Implémentation | Vérification |
 |---|---|---|---|
-| 10.1 | Backend sur Render/Railway | `render.yaml` (blueprint), health check `/api/health` | 📋 prêt — nécessite le compte Render de l'étudiant |
-| 10.2 | Connecté à MongoDB Atlas et Stripe | variables documentées étape par étape (README §Déploiement) | 📋 prêt — nécessite les comptes de l'étudiant |
-| 10.3 | Frontend sur Vercel/Netlify | `frontend/vercel.json` (SPA), build Vite | 📋 prêt |
-| 10.4 | Variables d'environnement de production | tableau complet dans le README | 📋 |
-| 10.5 | Vérification de bout en bout | smoke test réutilisable contre l'URL de production (`SMOKE_API_URL`) | 📋 à exécuter après déploiement |
+| 10.1 | Backend sur Render/Railway | `https://novatech-api-7qa9.onrender.com/api/health` | ✅ URL interrogée le 02/12/2026 ; API répond `status: ok`, base connectée |
+| 10.2 | Connecté à MongoDB Atlas et Stripe | Health check de production + variables de déploiement documentées dans le README | ✅ MongoDB connecté ; refaire un checkout Stripe en mode test avant la soutenance |
+| 10.3 | Frontend sur Vercel/Netlify | `https://novatech-ecommerce.vercel.app` | ✅ URL répond HTTP 200 le 02/12/2026 |
+| 10.4 | Variables d'environnement de production | Variables documentées dans le README et configurées dans les plateformes | ⚠️ Les valeurs secrètes ne sont pas visibles depuis le dépôt ; ne jamais les joindre au rendu |
+| 10.5 | Vérification de bout en bout | Smoke test documenté via `SMOKE_API_URL` | ⚠️ Relancer le smoke test / paiement de test après le dernier push |
+
+**État CI/CD observé le 02/12/2026 :** les workflows CI et Deploy sont verts pour le dernier commit GitHub `7bf35e4` (30/11/2026). Les modifications locales non poussées ne sont pas couvertes par ces résultats.
 
 ## Module 11 — Bonus (tous implémentés)
 
@@ -108,9 +110,9 @@ Source de vérité : le document du workshop (« Développement d'une Plateforme
 
 | Critère | Preuve |
 |---|---|
-| Fonctionnalité complète (catalogue, panier, paiement, confirmation) | Smoke test 28/28 ✅ + démo |
+| Fonctionnalité complète (catalogue, panier, paiement, confirmation) | Parcours documenté dans `docs/DEMO-SOUTENANCE.md` ; refaire un paiement test en production après le dernier push avant la soutenance |
 | Qualité du code (lisibilité, organisation, gestion d'erreurs) | Architecture en couches, erreurs centralisées, ESLint sans erreur |
-| Pertinence des tests | 9 suites backend (115 tests) + 19 suites frontend (75 tests) + smoke E2E (55 contrôles) |
+| Pertinence des tests | 9 suites backend (119 tests) + 19 suites frontend (75 tests) ; smoke E2E documenté (55 contrôles) |
 | Pipeline CI/CD | `ci.yml` + `deploy.yml` |
-| Déploiement | Configurations prêtes + guide pas à pas |
+| Déploiement | Frontend HTTP 200 et API avec base connectée vérifiés le 02/12/2026 ; checkout test final à confirmer |
 | Documentation | README complet, présent rapport, checklist, scénario de démo |

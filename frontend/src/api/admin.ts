@@ -91,6 +91,20 @@ export const deleteCategory = async (id: string): Promise<void> => {
   await api.delete(`/admin/categories/${id}`);
 };
 
+export const createSubcategory = async (familyId: string, name: string): Promise<CategoryInfo> => {
+  const { data } = await api.post<CategoryInfo>(`/admin/categories/${familyId}/subcategories`, { name });
+  return data;
+};
+
+export const updateSubcategory = async (familyId: string, previousName: string, name: string): Promise<CategoryInfo> => {
+  const { data } = await api.put<CategoryInfo>(`/admin/categories/${familyId}/subcategories/${encodeURIComponent(previousName)}`, { name });
+  return data;
+};
+
+export const deleteSubcategory = async (familyId: string, name: string): Promise<void> => {
+  await api.delete(`/admin/categories/${familyId}/subcategories/${encodeURIComponent(name)}`);
+};
+
 export const listUsers = async (
   params: { search?: string; role?: string; page?: number; limit?: number } = {}
 ): Promise<AdminUsersResponse> => {
@@ -147,9 +161,18 @@ export const listCategoryGroups = async (): Promise<CategoryGroup[]> => {
   return data;
 };
 
-export const upsertCategoryGroup = async (name: string, imageUrl: string): Promise<CategoryGroup> => {
-  const { data } = await api.put<CategoryGroup>('/admin/category-groups', { name, imageUrl });
+export const upsertCategoryGroup = async (name: string, imageUrl: string, code?: string, description?: string): Promise<CategoryGroup> => {
+  const { data } = await api.put<CategoryGroup>('/admin/category-groups', { name, imageUrl, code, description });
   return data;
+};
+
+export const updateCategoryGroup = async (id: string, name: string, imageUrl: string, code?: string, description?: string): Promise<CategoryGroup> => {
+  const { data } = await api.put<CategoryGroup>(`/admin/category-groups/${id}`, { name, imageUrl, code, description });
+  return data;
+};
+
+export const deleteCategoryGroup = async (id: string): Promise<void> => {
+  await api.delete(`/admin/category-groups/${id}`);
 };
 
 /** Supprime immédiatement un média non référencé (les médias utilisés sont ignorés). */

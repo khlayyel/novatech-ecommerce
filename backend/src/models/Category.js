@@ -13,6 +13,7 @@ const categorySchema = new mongoose.Schema(
       maxlength: [60, 'La catégorie ne peut pas dépasser 60 caractères'],
       default: ''
     },
+    code: { type: String, trim: true, uppercase: true, default: '' },
     name: {
       type: String,
       required: [true, 'Le nom de la catégorie est requis'],
@@ -30,6 +31,11 @@ const categorySchema = new mongoose.Schema(
     subcategories: {
       type: [String],
       default: []
+    },
+    subcategoryCodes: {
+      type: Map,
+      of: String,
+      default: {}
     },
     imageUrl: {
       type: String,

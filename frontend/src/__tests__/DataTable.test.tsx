@@ -47,12 +47,15 @@ describe('DataTable', () => {
   });
 
   it('trie par clic sur l\'en-tête, dans les deux sens', async () => {
-    renderTable();
+    renderTable([...rows].reverse());
 
-    await userEvent.click(screen.getByRole('button', { name: /Valeur/ }));
+    const sortButton = screen.getByRole('button', { name: /Trier par Valeur/ });
+    await userEvent.click(sortButton);
+    expect(screen.getAllByRole('columnheader')[1]).toHaveAttribute('aria-sort', 'ascending');
     expect(screen.getAllByRole('row')[1]).toHaveTextContent('Produit 00');
 
-    await userEvent.click(screen.getByRole('button', { name: /Valeur/ }));
+    await userEvent.click(sortButton);
+    expect(screen.getAllByRole('columnheader')[1]).toHaveAttribute('aria-sort', 'descending');
     expect(screen.getAllByRole('row')[1]).toHaveTextContent('Produit 24');
   });
 
