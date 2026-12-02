@@ -9,8 +9,8 @@ jest.mock('../context/AuthContext', () => ({
   useAuth: () => mockUseAuth()
 }));
 
-const adminUser: User = { id: 'a1', name: 'Admin', email: 'admin@novatech.fr', role: 'admin' };
-const customerUser: User = { id: 'c1', name: 'Client', email: 'demo@novatech.fr', role: 'customer' };
+const adminUser: User = { id: 'a1', name: 'Admin', email: 'khaliladmin@gmail.com', role: 'admin' };
+const customerUser: User = { id: 'c1', name: 'Client', email: 'khalilclient@gmail.com', role: 'customer' };
 
 const renderAt = (path: string) =>
   render(

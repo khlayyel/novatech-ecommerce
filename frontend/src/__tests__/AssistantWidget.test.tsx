@@ -13,8 +13,8 @@ jest.mock('../api/assistant');
 
 const mockedApi = jest.mocked(assistantApi);
 
-const customerUser: User = { id: 'u1', name: 'Client', email: 'client@novatech.fr', role: 'customer' };
-const adminUser: User = { id: 'a1', name: 'Admin', email: 'admin@novatech.fr', role: 'admin' };
+const customerUser: User = { id: 'u1', name: 'Client', email: 'khalilclient@gmail.com', role: 'customer' };
+const adminUser: User = { id: 'a1', name: 'Admin', email: 'khaliladmin@gmail.com', role: 'admin' };
 
 const REPLY = 'Voici la réponse de l’assistant.';
 

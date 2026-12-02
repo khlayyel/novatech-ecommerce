@@ -12,7 +12,7 @@ jest.mock('../context/AuthContext', () => ({
 beforeEach(() => {
   window.localStorage.clear();
   mockUseAuth.mockReturnValue({
-    user: { id: 'a1', name: 'Admin', email: 'admin@novatech.fr', role: 'admin' },
+    user: { id: 'a1', name: 'Admin', email: 'khaliladmin@gmail.com', role: 'admin' },
     logout: jest.fn()
   });
 });
@@ -45,7 +45,7 @@ describe('Coquille d\'administration', () => {
     renderShell();
 
     expect(screen.getAllByText('Admin').length).toBeGreaterThan(0);
-    expect(screen.getByText('admin@novatech.fr')).toBeInTheDocument();
+    expect(screen.getByText('khaliladmin@gmail.com')).toBeInTheDocument();
   });
 
   it('replie la barre latérale en rail d\'icônes et mémorise l\'état', async () => {

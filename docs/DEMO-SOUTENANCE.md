@@ -46,7 +46,7 @@ Avant de commencer : vider le panier si nécessaire (bouton « Vider le panier �
 
 ## 6 bis. Espace d'administration (≈ 2 min)
 
-1. Se déconnecter, puis se connecter avec `admin@novatech.fr` / `Admin1234!` → le lien **Administration** apparaît dans la navbar.
+1. Se déconnecter, puis se connecter avec `khaliladmin@gmail.com` et le mot de passe administrateur configuré → le lien **Administration** apparaît dans la navbar.
 2. **Tableau de bord** `/admin` : choisir une **date de début** et une **date de fin** via les champs calendrier, puis montrer la courbe, la répartition, les meilleures ventes et la valeur du stock par famille sur cette période. Replier un panneau puis recharger la page pour montrer que l'état est mémorisé. Cliquer sur le **bouton hamburger** de la topbar : la barre latérale passe en rail d'icônes, puis la déplier à nouveau.
 3. **Produits** `/admin/products` : utiliser la **recherche du tableau** (temps réel), trier par prix en cliquant l'en-tête, passer le sélecteur de lignes (en haut à gauche) à 5 puis revenir à 10, vérifier la pagination centrée. Cliquer **+ Nouveau produit** (page dédiée), créer un produit, puis **Modifier** pour montrer le formulaire prérempli ; enfin le supprimer.
 4. **Catégories** `/admin/categories` : montrer les tableaux séparés Catégories / Familles / Sous-familles et leurs filtres repliables ; créer une famille et une sous-famille via leurs modales, puis modifier une famille, vérifier le renommage en cascade et tenter de supprimer une famille utilisée (message `409`).

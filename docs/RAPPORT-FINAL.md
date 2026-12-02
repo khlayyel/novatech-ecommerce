@@ -104,7 +104,7 @@ sont des approfondissements autorisés par le module 11 (« bonus et approfondis
 | Base | MongoDB Atlas, base `novatech` |
 | CI/CD | GitHub Actions : tests → Deploy Hook Render → déploiement Vercel |
 
-Comptes de démonstration : `demo@novatech.fr` / `Demo1234!` — `admin@novatech.fr` / `Admin1234!`.
+Comptes de démonstration : `khalilclient@gmail.com` et `khaliladmin@gmail.com`. Les mots de passe ne sont pas inclus dans ce rapport.
 
 ---
 

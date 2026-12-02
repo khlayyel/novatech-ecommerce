@@ -98,4 +98,13 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText(/Email/i)).toHaveValue('khalilclient@gmail.com');
     expect(screen.getByLabelText(/Mot de passe/i)).toHaveValue('Demo1234!');
   });
+
+  it('pré-remplit le formulaire avec le compte administrateur', async () => {
+    renderPage();
+
+    await userEvent.click(screen.getByRole('button', { name: /compte administrateur/i }));
+
+    expect(screen.getByLabelText(/Email/i)).toHaveValue('khaliladmin@gmail.com');
+    expect(screen.getByLabelText(/Mot de passe/i)).toHaveValue('Admin1234!');
+  });
 });
