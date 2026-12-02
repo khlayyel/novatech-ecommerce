@@ -4,8 +4,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 
-const DEMO_CREDENTIALS = { email: 'demo@novatech.fr', password: 'Demo1234!' };
-const ADMIN_CREDENTIALS = { email: 'admin@novatech.fr', password: 'Admin1234!' };
+const DEMO_CREDENTIALS = { email: 'khalilclient@gmail.com', password: 'Demo1234!' };
+const ADMIN_CREDENTIALS = { email: 'khaliladmin@gmail.com', password: 'Admin1234!' };
 
 /** Connexion (bonus JWT) — redirige vers la page demandée après authentification. */
 const LoginPage = () => {

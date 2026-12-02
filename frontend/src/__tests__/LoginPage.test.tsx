@@ -43,12 +43,12 @@ describe('LoginPage', () => {
   it('connecte l\'utilisateur, stocke le jeton et redirige', async () => {
     mockedAuthApi.login.mockResolvedValue({
       token: 'jwt-test-123',
-      user: { id: 'u1', name: 'Démo', email: 'demo@novatech.fr', role: 'customer' }
+      user: { id: 'u1', name: 'Démo', email: 'khalilclient@gmail.com', role: 'customer' }
     });
 
     renderPage();
 
-    await userEvent.type(screen.getByLabelText(/Email/i), 'demo@novatech.fr');
+    await userEvent.type(screen.getByLabelText(/Email/i), 'khalilclient@gmail.com');
     await userEvent.type(screen.getByLabelText(/Mot de passe/i), 'Demo1234!');
     await userEvent.click(screen.getByRole('button', { name: /Se connecter/i }));
 
@@ -56,19 +56,19 @@ describe('LoginPage', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/', { replace: true });
     });
 
-    expect(mockedAuthApi.login).toHaveBeenCalledWith('demo@novatech.fr', 'Demo1234!');
+    expect(mockedAuthApi.login).toHaveBeenCalledWith('khalilclient@gmail.com', 'Demo1234!');
     expect(window.localStorage.getItem('novatech_token')).toBe('jwt-test-123');
   });
 
   it('redirige un administrateur vers l\'espace d\'administration', async () => {
     mockedAuthApi.login.mockResolvedValue({
       token: 'jwt-admin-123',
-      user: { id: 'a1', name: 'Admin', email: 'admin@novatech.fr', role: 'admin' }
+      user: { id: 'a1', name: 'Admin', email: 'khaliladmin@gmail.com', role: 'admin' }
     });
 
     renderPage();
 
-    await userEvent.type(screen.getByLabelText(/Email/i), 'admin@novatech.fr');
+    await userEvent.type(screen.getByLabelText(/Email/i), 'khaliladmin@gmail.com');
     await userEvent.type(screen.getByLabelText(/Mot de passe/i), 'Admin1234!');
     await userEvent.click(screen.getByRole('button', { name: /Se connecter/i }));
 
@@ -82,7 +82,7 @@ describe('LoginPage', () => {
 
     renderPage();
 
-    await userEvent.type(screen.getByLabelText(/Email/i), 'demo@novatech.fr');
+    await userEvent.type(screen.getByLabelText(/Email/i), 'khalilclient@gmail.com');
     await userEvent.type(screen.getByLabelText(/Mot de passe/i), 'FauxMotDePasse');
     await userEvent.click(screen.getByRole('button', { name: /Se connecter/i }));
 
@@ -95,7 +95,7 @@ describe('LoginPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /compte de démonstration/i }));
 
-    expect(screen.getByLabelText(/Email/i)).toHaveValue('demo@novatech.fr');
+    expect(screen.getByLabelText(/Email/i)).toHaveValue('khalilclient@gmail.com');
     expect(screen.getByLabelText(/Mot de passe/i)).toHaveValue('Demo1234!');
   });
 });

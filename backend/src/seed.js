@@ -309,14 +309,14 @@ const SUBCATEGORIES = {
 
 const DEMO_USER = {
   name: "Utilisateur Démo",
-  email: "demo@novatech.fr",
+  email: "khalilclient@gmail.com",
   password: "Demo1234!",
   role: "customer"
 };
 
 const ADMIN_USER = {
   name: "Administrateur NovaTech",
-  email: "admin@novatech.fr",
+  email: "khaliladmin@gmail.com",
   password: "Admin1234!",
   role: "admin"
 };
